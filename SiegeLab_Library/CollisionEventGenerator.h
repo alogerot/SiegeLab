@@ -3,8 +3,8 @@ enum class Phase{Enter, Exit};
 struct CollisionEvent
 {
 	Phase phase;
-	//entityA;
-	//entityB;
+	EntityId entityA;
+	EntityId entityB;
 	float impactSpeed;
 };
 class CollisionEventGenerator

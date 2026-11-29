@@ -5,13 +5,14 @@
 #include "GameEntity.h"
 #include "CollisionEventGenerator.h"
 #include "CollisionEventDispatcher.h"
+#include "ObjectPool.h"
 enum class ShapeKind
 {
 	NONE,BOX,SPHERE
 };
 struct PhysicsRegistration
 {
-	int id = -1;
+	EntityId id;
 	cyclone::RigidBody* body = nullptr;
 	cyclone::CollisionPrimitive* colliderPtr = nullptr;
 	ShapeKind kind = ShapeKind::NONE;
@@ -31,13 +32,21 @@ private:
 	std::vector<ContactSnapshot>Snapshots;
 	std::vector<PhysicsRegistration> registrations;
 	std::vector<cyclone::CollisionPlane> planes;
-	void CheckCollision(PhysicsRegistration& registeryA, PhysicsRegistration& registeryB, cyclone::CollisionDetector& _detector, cyclone::CollisionData& _data);
-	void CheckPlaneCollision(PhysicsRegistration& _registery, cyclone::CollisionPlane& _plane, cyclone::CollisionDetector& _detector, cyclone::CollisionData& _data);
+	void CheckCollision(PhysicsRegistration& registeryA,
+		PhysicsRegistration& registeryB,
+		cyclone::CollisionDetector& _detector,
+		cyclone::CollisionData& _data);
+	void CheckPlaneCollision(PhysicsRegistration& _registery,
+		cyclone::CollisionPlane& _plane, cyclone::CollisionDetector& _detector,
+		cyclone::CollisionData& _data);
 public:
-	void RegisterSphere(int _id,cyclone::RigidBody* _body ,cyclone::CollisionSphere* _sphere );
-	void RegisterBox(int _id, cyclone::RigidBody* _body, cyclone::CollisionBox* _box);
+	void RegisterSphere(EntityId _id,cyclone::RigidBody* _body,
+		cyclone::CollisionSphere* _sphere );
+	void RegisterBox(EntityId _id, cyclone::RigidBody* _body,
+		cyclone::CollisionBox* _box);
+
 	void RegisterPlane(cyclone::CollisionPlane plane);
-	void UnregisterObject(int _id);
+	void UnregisterObject(EntityId _id);
 	void Step(float dt);
 	void UpdatePosition(PhysicsRegistration& _pr);
 	void Reset();

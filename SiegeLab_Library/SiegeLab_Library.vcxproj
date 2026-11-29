@@ -158,6 +158,7 @@
     <ClInclude Include="CollisionEventDispatcher.h" />
     <ClInclude Include="CollisionEventGenerator.h" />
     <ClInclude Include="CubeBlock.h" />
+    <ClInclude Include="DamageSysteme.h" />
     <ClInclude Include="DestructionBlock.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Game.h" />
@@ -182,6 +183,7 @@
     <ClCompile Include="CollisionEventDispatcher.cpp" />
     <ClCompile Include="CollisionEventGenerator.cpp" />
     <ClCompile Include="CubeBlock.cpp" />
+    <ClCompile Include="DamageSysteme.cpp" />
     <ClCompile Include="DestructionBlock.cpp" />
     <ClCompile Include="Game.cpp" />
     <ClCompile Include="ICameraController.cpp" />

@@ -12,4 +12,5 @@ void LevelBuilder::buildPillarCube(SceneObjects& _s)
 void LevelBuilder::BuildDestructionCage(SceneObjects& _s)
 {
 	_s.create_Entity<DestructionBlock>(base_transform_data{ {0.f,1.5f,0.f} }, block_data{ 3,1 }, 3);
+	
 }

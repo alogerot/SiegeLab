@@ -34,6 +34,6 @@ protected:
 public:
 	virtual const std::string getType() { return "GameEntity"; }
 	virtual void draw() = 0;
-	virtual void registerPhysics(/*world*/) = 0;
+	virtual void registerPhysics(PhysicsWorld* world) = 0;
 };
 

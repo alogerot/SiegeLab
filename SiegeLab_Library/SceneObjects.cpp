@@ -7,6 +7,7 @@ GameEntity* SceneObjects::get(EntityId _id)
 
 void SceneObjects::requestRemove(EntityId _id)
 {
+    world.UnregisterObject(_id);
     m_obj_pool.destroy(_id);
 }
 

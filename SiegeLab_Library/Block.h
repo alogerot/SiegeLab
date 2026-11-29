@@ -1,5 +1,6 @@
 #pragma once
 #include "GameEntity.h"
+#include "PhysicsWorld.h"
 
 struct block_data
 {
@@ -16,6 +17,6 @@ protected:
 public:
 
 	virtual void draw() = 0;
-	void registerPhysics(/*world*/) override;
+	void registerPhysics(PhysicsWorld* world) override;
 };
 

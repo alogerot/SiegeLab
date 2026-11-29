@@ -1,13 +1,13 @@
 #pragma once
 #include "ObjectPool.h"
 #include "GameEntity.h"
+#include "PhysicsWorld.h"
 
 class SceneObjects
 {
+private:
 	ObjectPool<GameEntity, 10> m_obj_pool;
-
-
-
+	PhysicsWorld world;
 
 public:
 
