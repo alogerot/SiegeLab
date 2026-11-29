@@ -8,13 +8,21 @@ const std::string Canon::getType()
 
 void Canon::draw()
 {
-	m_model.transform = MatrixRotateXYZ(Vector3{ 0, DEG2RAD * -m_launcher->GetYaw(), 0});
-	m_tube_model.transform = MatrixRotateXYZ(Vector3{ DEG2RAD * m_launcher->GetPitch(),DEG2RAD * -m_launcher->GetYaw(),0 });
-	Vector3 base_pos{ m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z };
-	DrawModel(m_model, base_pos, 1, BLACK);
+	cyclone::Vector3 p = m_body.getPosition();
+	Vector3 base_pos{ p.x, p.y, p.z };
 
-	Vector3 tube_pos{ m_body.getPosition().x+0.2, m_body.getPosition().y+0.5, m_body.getPosition().z };
-	DrawModelEx(m_tube_model, tube_pos, {0,1,0},90,{1,1,1}, GRAY);
+	m_model.transform = MatrixRotateY(DEG2RAD * m_launcher->GetYaw());
+	DrawModel(m_model, base_pos, 1.0f, BLACK);
+
+	Vector3 pivot{ base_pos.x, base_pos.y + 0.25f, base_pos.z }; 
+	Matrix m = MatrixTranslate(0.5f, 0, 0);
+	m = MatrixRotateZ(80);
+	m = MatrixMultiply(m, MatrixMultiply(MatrixRotateZ(DEG2RAD * m_launcher->GetPitch()),
+		MatrixRotateY(DEG2RAD * m_launcher->GetYaw())));
+	m = MatrixMultiply(m, MatrixTranslate(pivot.x, pivot.y, pivot.z));
+
+	m_tube_model.transform = m;
+	DrawModel(m_tube_model, Vector3{ 0, 0, 0 }, 1.0f, GRAY);
 }
 
 Canon::Canon(base_transform_data _b_data, Launcher* _launcher)

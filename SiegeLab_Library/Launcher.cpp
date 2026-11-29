@@ -107,9 +107,9 @@ void Launcher::Update(float dt)
 	if (input == nullptr)
 		return;
 	if (input->keys_down[KEY_Q])
-		ChangeYaw(-rotation_speed * dt);
-	if (input->keys_down[KEY_D])
 		ChangeYaw(rotation_speed * dt);
+	if (input->keys_down[KEY_D])
+		ChangeYaw(-rotation_speed * dt);
 	if (input->keys_down[KEY_S])
 		ChangePitch(-rotation_speed * dt);
 	if (input->keys_down[KEY_Z])
