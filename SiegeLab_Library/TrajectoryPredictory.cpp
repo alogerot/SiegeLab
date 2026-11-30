@@ -22,6 +22,7 @@ void TrajectoryPredictory::calculTrajectory(float _dt)
 		m_fake_shoot = new StandardProjectile(base_transform_data{ {m_canon_pos.x, m_canon_pos.y, m_canon_pos.z} }, vector);
 		break;
 	case ProjectileKind::Heavy:
+		m_fake_shoot = new HeavyProjectile(base_transform_data{ {m_canon_pos.x, m_canon_pos.y, m_canon_pos.z} }, vector);
 		break;
 	}
 

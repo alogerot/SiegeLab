@@ -140,5 +140,9 @@ void Launcher::shoot(float dt)
 		scene->create_Entity<StandardProjectile>(scene->get({ 0,0 })->getTransform(), shot_settings.direction * shot_settings.projectile_speed);
 		m_shoot_cd = 2;
 		break;
+	case ProjectileKind::Heavy:
+		std::cout << "shoot\n";
+		scene->create_Entity<HeavyProjectile>(scene->get({ 0,0 })->getTransform(), shot_settings.direction * shot_settings.projectile_speed);
+		m_shoot_cd = 2;
 	} 
 }

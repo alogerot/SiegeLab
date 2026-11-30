@@ -37,7 +37,7 @@ void StandardProjectile::configurePhysics()
 {
 	m_body.setMass(1);
 	m_sphere.radius = 0.28;
-	m_body.setDamping(0.8,0.8);
+	m_body.setDamping(0.99,0.99);
 }
 
 void StandardProjectile::update(float dt)
