@@ -7,6 +7,7 @@
 #include "StandardProjectile.h"
 #include "LevelBuilder.h"
 #include "Launcher.h"
+#include "TrajectoryPredictory.h"
 #include <raylib.h>
 #include "Canon.h"
 
@@ -28,6 +29,8 @@ void Game::Run()
     
     Launcher launcher(0.f, 54.f, 15.f, &input, ProjectileKind::Light,&sceneObjects);
     EntityId id = sceneObjects.create_Entity<StandardProjectile>(base_transform_data{ {-10,4,1} }, Vector3{12,2,1});
+    TrajectoryPredictory traj(&launcher, sceneObjects.get({0,0})->getTransform());
+
 
     LevelBuilder level;
     level.buildPillarCube(sceneObjects);
@@ -41,6 +44,7 @@ void Game::Run()
     {
         input.Update();
         launcher.Update(GetFrameTime());
+        traj.calculTrajectory(GetFrameTime()*10);
         // Update
         //----------------------------------------------------------------------------------
         // TODO: Update your variables here
@@ -55,7 +59,7 @@ void Game::Run()
         camManager.update(GetFrameTime(), camera);
         BeginMode3D(camera);
 
-
+        traj.drawTrajectory();
         sceneObjects.drawAll();
         sceneObjects.updateAll(GetFrameTime());
         DrawGrid(10, 1.0f);
