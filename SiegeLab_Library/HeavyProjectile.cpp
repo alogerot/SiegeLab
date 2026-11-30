@@ -6,7 +6,7 @@ HeavyProjectile::HeavyProjectile()
 	m_sphere.radius = 0.36;
 }
 
-void HeavyProjectile::registerPhysics()
+void HeavyProjectile::Update(float dt)
 {
 }
 

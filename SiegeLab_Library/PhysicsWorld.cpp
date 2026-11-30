@@ -1,36 +1,74 @@
 #include "PhysicsWorld.h"
-
-void PhysicsWorld::CheckCollision(PhysicsRegistration& registeryA, 
-	PhysicsRegistration& registeryB, cyclone::CollisionDetector& _detector,
-	cyclone::CollisionData& _data)
+void PhysicsWorld::CheckCollision()
 {
-	
-	if (registeryA.kind == ShapeKind::BOX && 
+	cyclone::CollisionDetector detector;
+
+	for (int i = 0; i < registrations.size(); i++)
+	{
+		if (registrations[i].body->getVelocity() == cyclone::Vector3() || registrations[i].body->getInverseMass() <= 0)
+			registrations[i].is_fixed = true;
+		else
+			registrations[i].is_fixed = false;
+
+		for (int j = 0; j < registrations.size(); j++)
+		{
+			if (registrations[j].body->getVelocity() == cyclone::Vector3() || registrations[j].body->getInverseMass() <= 0)
+				registrations[j].is_fixed = true;
+			else
+				registrations[j].is_fixed = false;
+			if (i == j || (registrations[i].is_fixed && registrations[j].is_fixed))continue;
+			if (data.contactsLeft > 0)
+				CheckCollisionObjects(registrations[i], registrations[j], detector, data);
+
+		}
+		for (cyclone::CollisionPlane plane : planes)
+		{
+			if (registrations[i].is_fixed)continue;
+
+			if (data.contactsLeft > 0)
+				CheckPlaneCollision(registrations[i], plane, detector, data);
+		}
+	}
+}
+
+void PhysicsWorld::CheckCollisionObjects(PhysicsRegistration& registeryA, PhysicsRegistration& registeryB, cyclone::CollisionDetector& _detector, cyclone::CollisionData& _data)
+{
+	int result;
+	if (registeryA.kind == ShapeKind::BOX &&
 		registeryB.kind == ShapeKind::BOX)
 	{
-		_detector.boxAndBox(static_cast<cyclone::CollisionBox>(*registeryA.colliderPtr), 
+		result = _detector.boxAndBox(static_cast<cyclone::CollisionBox>(*registeryA.colliderPtr),
 			static_cast<cyclone::CollisionBox>(*registeryB.colliderPtr), &_data);
 	}
-	else if (registeryA.kind == ShapeKind::BOX && 
+	else if (registeryA.kind == ShapeKind::BOX &&
 		registeryB.kind == ShapeKind::SPHERE)
 	{
-		_detector.boxAndSphere(static_cast<cyclone::CollisionBox>(*registeryA.colliderPtr), 
+		result = _detector.boxAndSphere(static_cast<cyclone::CollisionBox>(*registeryA.colliderPtr),
 			static_cast<cyclone::CollisionSphere>(*registeryB.colliderPtr), &_data);
 	}
-	else if (registeryA.kind == ShapeKind::SPHERE && 
+	else if (registeryA.kind == ShapeKind::SPHERE &&
 		registeryB.kind == ShapeKind::SPHERE)
 	{
-		_detector.sphereAndSphere(static_cast<cyclone::CollisionSphere>(*registeryA.colliderPtr), 
+		result = _detector.sphereAndSphere(static_cast<cyclone::CollisionSphere>(*registeryA.colliderPtr),
 			static_cast<cyclone::CollisionSphere>(*registeryB.colliderPtr), &_data);
 	}
 	else {
 		return;
 	}
-	cyclone::Contact* contact = data.contactArray - 1;
-	ContactSnapshot{ .point = contact->contactPoint, .normal = contact->contactNormal };
+	if(result != 0)
+	{
+		cyclone::Contact* contact = data.contactArray - 1;
+		snapshots.push_back(ContactSnapshot
+		{
+			.entityA = registeryA.id,
+			.entityB = registeryB.id,
+			.point = contact->contactPoint,
+			.normal = contact->contactNormal
+		});
+	}
 }
 
-void PhysicsWorld::CheckPlaneCollision(PhysicsRegistration& _registery, 
+void PhysicsWorld::CheckPlaneCollision(PhysicsRegistration& _registery,
 	cyclone::CollisionPlane& _plane, cyclone::CollisionDetector& _detector, 
 	cyclone::CollisionData& _data)
 {
@@ -40,7 +78,15 @@ void PhysicsWorld::CheckPlaneCollision(PhysicsRegistration& _registery,
 		_detector.sphereAndHalfSpace(static_cast<cyclone::CollisionSphere>(*_registery.colliderPtr), _plane, &_data);
 }
 
-void PhysicsWorld::RegisterSphere(EntityId _id, cyclone::RigidBody* _body, 
+PhysicsWorld::PhysicsWorld(int _max_contact, int _iteration, cyclone::real posTolerance, cyclone::real velTolerance):contactResolver(_iteration, velTolerance, posTolerance)
+{
+	max_contact = _max_contact;
+	data.reset(_max_contact);
+	data.friction = 0.8;
+	data.restitution = 0.5;
+}
+
+void PhysicsWorld::RegisterSphere(EntityId _id, cyclone::RigidBody* _body,
 	cyclone::CollisionSphere* _sphere)
 {
 	registrations.push_back(PhysicsRegistration{.id = _id, .body = _body, .colliderPtr = _sphere});
@@ -70,42 +116,39 @@ void PhysicsWorld::UnregisterObject(EntityId _id)
 
 void PhysicsWorld::Step(float dt)
 {
-	cyclone::CollisionDetector detector;
-	
-	for (int i = 0; i < registrations.size(); i++)
-	{
-		if (registrations[i].body->getVelocity() == cyclone::Vector3() || registrations[i].body->getInverseMass() <= 0)
-			registrations[i].is_fixed = true;
-		else
-			registrations[i].is_fixed = false;
-
-		for (int j = 0; j < registrations.size(); j++)
-		{
-			if (registrations[j].body->getVelocity() == cyclone::Vector3() || registrations[j].body->getInverseMass() <= 0)
-				registrations[j].is_fixed = true;
-			else
-				registrations[j].is_fixed = false;
-			if (i == j || (registrations[i].is_fixed && registrations[j].is_fixed))continue;
-			if(data.contactsLeft > 0)
-				CheckCollision(registrations[i], registrations[j], detector, data);
-			
-		}
-		for (cyclone::CollisionPlane plane : planes)
-		{
-			if (registrations[i].is_fixed)continue;
-
-			if (data.contactsLeft > 0)
-				CheckPlaneCollision(registrations[i], plane, detector, data);
-		}
-	}
+	Integrate(dt);
+	CheckCollision();
 	contactResolver.resolveContacts(data.contactArray, data.contactCount, dt);
+	AfterCollision();
+	event_generator->Generate(snapshots);
+	event_dispatcher->Publish(event_generator->events);
+	Reset();
 }
 
-void PhysicsWorld::UpdatePosition(PhysicsRegistration& _pr)
+
+
+
+void PhysicsWorld::AfterCollision()
 {
-	_pr.colliderPtr->body->setPosition(_pr.body->getPosition());
+	for (PhysicsRegistration& registration : registrations)
+	{
+		registration.body->setPosition(registration.colliderPtr->body->getPosition());
+	}
 }
 
 void PhysicsWorld::Reset()
 {
+	snapshots.clear();
+	data.reset(max_contact);
+	event_generator->Reset();
+}
+
+void PhysicsWorld::Integrate(float dt)
+{
+	for (PhysicsRegistration registration : registrations)
+	{
+		registration.body->integrate(dt);
+		registration.colliderPtr->body->setPosition(registration.body->getPosition());
+
+	}
 }

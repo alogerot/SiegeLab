@@ -4,6 +4,7 @@
 #include "../SiegeLab_Library/StandardProjectile.h"
 #include "../SiegeLab_Library/HeavyProjectile.h"
 #include <Launcher.h>
+#include <CubeBlock.h>
 
 TEST(GP_T1, P01) 
 {
@@ -89,7 +90,7 @@ TEST(GP_T1, P05)
 TEST(GP_T2, GO01)
 {
 	SceneObjects scene_object;
-	EntityId id_Standard = scene_object.create_Entity<StandardProjectile>();
+	EntityId id_Standard = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
 	EntityId id_Heavy = scene_object.create_Entity<HeavyProjectile>();
 
 	EXPECT_EQ(scene_object.get(id_Standard)->getType(), "StandardProjectile");
@@ -253,3 +254,40 @@ TEST(GP_M2, L05)
 	InputManager input;
 	Launcher launcher(20, 30, 8, &input, ProjectileKind::Light);
 }
+
+TEST(PW_T1, PW01)
+{
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	EXPECT_EQ(world.GetRegistrationCount(), 0);
+	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	scene_object.get(id)->registerPhysics(&world);
+	EXPECT_EQ(world.GetRegistrationCount(), 1);
+	world.UnregisterObject(id);
+	EXPECT_EQ(world.GetRegistrationCount(), 0);
+}
+
+TEST(PW_T1, PW02)
+{
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	scene_object.get(id)->registerPhysics(&world);
+	StandardProjectile* sphere1 = static_cast<StandardProjectile*>(scene_object.get(id));
+	sphere1->GetBody().addForce({ 0,-9.81,0 });
+	StandardProjectile sphere2(base_transform_data{{0,0,0}});
+	sphere2.GetBody().addForce({ 0,-9.81,0 });
+
+	for(int i = 0; i < 60; i++)
+	{
+		sphere2.GetBody().integrate(1 / 60);
+		world.Step(1 / 60);
+	}
+	EXPECT_NEAR(sphere1->GetBody().getPosition().x, sphere2.GetBody().getPosition().x, 1e-4);
+	EXPECT_NEAR(sphere1->GetBody().getPosition().y, sphere2.GetBody().getPosition().y, 1e-4);
+	EXPECT_NEAR(sphere1->GetBody().getPosition().z, sphere2.GetBody().getPosition().z, 1e-4);
+	EXPECT_NEAR(sphere1->GetBody().getVelocity().y, -9.81, 1e-4);
+	EXPECT_NEAR(sphere2.GetBody().getVelocity().y, -9.81, 1e-4);
+	
+}
+

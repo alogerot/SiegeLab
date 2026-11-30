@@ -7,6 +7,10 @@ StandardProjectile::StandardProjectile(base_transform_data _b_data)
 	cyclone::Vector3 rota{ _b_data.rotation.x, _b_data.rotation.y, _b_data.rotation.z };
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
+	m_body.setDamping(1,1);
+
+	m_sphere.body->setPosition(pos);
+	configurePhysics();
 }
 
 const std::string StandardProjectile::getType()
@@ -27,6 +31,15 @@ void StandardProjectile::configurePhysics()
 	m_sphere.radius = 0.28;
 }
 
+cyclone::RigidBody& StandardProjectile::GetBody()
+{
+	return m_body;
+}
+
+cyclone::CollisionSphere& StandardProjectile::GetSphere()
+{
+	return m_sphere;
+}
 
 
 

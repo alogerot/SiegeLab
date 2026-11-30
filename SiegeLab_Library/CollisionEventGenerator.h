@@ -1,16 +1,22 @@
 #pragma once
+#include "ObjectPool.h"
+#include <cyclone/precision.h>
+#include "PhysicsWorld.h"
+
 enum class Phase{Enter, Exit};
+struct ContactSnapshot;
 struct CollisionEvent
 {
 	Phase phase;
 	EntityId entityA;
 	EntityId entityB;
-	float impactSpeed;
+	cyclone::real impactSpeed;
 };
 class CollisionEventGenerator
 {
 public:
-	//generate(contactSnapshot);
-	//reset();
+	std::vector<CollisionEvent> events;
+	void Generate(std::vector<ContactSnapshot>& snapshots);
+	void Reset();
 };
 

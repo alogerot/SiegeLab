@@ -5,7 +5,8 @@ class HeavyProjectile : public Projectile
 {
 public:
 	HeavyProjectile();
-	void registerPhysics(/*world*/) override;
+	void draw()override {};
+	void Update(float dt)override;
 	const std::string getType() override;
 };
 

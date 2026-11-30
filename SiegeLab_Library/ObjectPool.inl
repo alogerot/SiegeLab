@@ -62,6 +62,5 @@ EntityId ObjectPool<Type, max_size>::create(Args&&... _args)
 	m_free_slots.erase(m_free_slots.begin());
 	int generation = m_obj_Pool[slot].generation;
 	m_obj_Pool[slot] = PoolSlot{ new EntityType(std::forward<Args>(_args)...), generation };
-
 	return EntityId{ slot, generation };
 }

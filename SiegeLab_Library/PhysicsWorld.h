@@ -2,10 +2,11 @@
 #include <cyclone/body.h>
 #include <cyclone/collide_fine.h>
 #include <vector>
-#include "GameEntity.h"
+#include "ObjectPool.h"
 #include "CollisionEventGenerator.h"
 #include "CollisionEventDispatcher.h"
-#include "ObjectPool.h"
+class CollisionEventGenerator;
+class CollisionEventDispatcher;
 enum class ShapeKind
 {
 	NONE,BOX,SPHERE
@@ -20,8 +21,8 @@ struct PhysicsRegistration
 };
 struct ContactSnapshot
 {
-	GameEntity* entityA = nullptr;
-	GameEntity* entityB = nullptr;
+	EntityId entityA;
+	EntityId entityB;
 	cyclone::Vector3 point = cyclone::Vector3();
 	cyclone::Vector3 normal = cyclone::Vector3();
 	cyclone::real closingSpeed = 0.0;
@@ -29,17 +30,23 @@ struct ContactSnapshot
 class PhysicsWorld
 {
 private:
-	std::vector<ContactSnapshot>Snapshots;
+	int max_contact = 0;
+	std::vector<ContactSnapshot>snapshots;
 	std::vector<PhysicsRegistration> registrations;
 	std::vector<cyclone::CollisionPlane> planes;
-	void CheckCollision(PhysicsRegistration& registeryA,
+	void CheckCollision();
+	void CheckCollisionObjects(PhysicsRegistration& registeryA,
 		PhysicsRegistration& registeryB,
 		cyclone::CollisionDetector& _detector,
 		cyclone::CollisionData& _data);
 	void CheckPlaneCollision(PhysicsRegistration& _registery,
 		cyclone::CollisionPlane& _plane, cyclone::CollisionDetector& _detector,
 		cyclone::CollisionData& _data);
+	void AfterCollision();
+	void Reset();
+	void Integrate(float dt);
 public:
+	PhysicsWorld(int _max_contact = 100, int _iteration = 10, cyclone::real = 0.01, cyclone::real = 0.01);
 	void RegisterSphere(EntityId _id,cyclone::RigidBody* _body,
 		cyclone::CollisionSphere* _sphere );
 	void RegisterBox(EntityId _id, cyclone::RigidBody* _body,
@@ -48,13 +55,12 @@ public:
 	void RegisterPlane(cyclone::CollisionPlane plane);
 	void UnregisterObject(EntityId _id);
 	void Step(float dt);
-	void UpdatePosition(PhysicsRegistration& _pr);
-	void Reset();
+	int GetRegistrationCount() { return registrations.size(); }
 
 	cyclone::CollisionData data;
 	cyclone::ContactResolver contactResolver;
-	CollisionEventGenerator event_generator;
-	CollisionEventDispatcher event_dispatcher;
+	CollisionEventGenerator* event_generator;
+	CollisionEventDispatcher* event_dispatcher;
 
 };
 

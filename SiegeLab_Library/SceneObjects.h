@@ -27,6 +27,8 @@ public:
 template<typename Type,typename... Args>
 EntityId SceneObjects::create_Entity(Args&& ... _args)
 {
-	return m_obj_pool.create<Type>(std::forward<Args>(_args)...);
+	EntityId id = m_obj_pool.create<Type>(std::forward<Args>(_args)...);
+	m_obj_pool.get(id)->SetId(id);
+	return id;
 }
 

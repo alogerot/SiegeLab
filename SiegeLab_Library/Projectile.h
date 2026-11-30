@@ -11,7 +11,7 @@ public:
 
 	virtual const std::string getType() { return "Projectile"; }
 	virtual void draw() = 0;
-	virtual void registerPhysics() = 0;
-	void fire(/*settings*/);
+	void registerPhysics(PhysicsWorld* world) override;
+	void fire(/*settings*/) {};
 };
 
