@@ -3,14 +3,14 @@
 #include "GameEntity.h"
 
 
+
 class Launcher;
+class Canon;
 
 class SceneObjects
 {
 	ObjectPool<GameEntity, 10> m_obj_pool;
-
-
-
+	Canon* m_canon_model;
 
 public:
 
@@ -19,7 +19,7 @@ public:
 	EntityId create_Entity(Args&& ... _args);
 	void setupCanon(Launcher* _launcher);
 	GameEntity* get(EntityId _id);
-
+	Canon* getCanon();
 	void requestRemove(EntityId _id);
 	void flushRemovals();
 

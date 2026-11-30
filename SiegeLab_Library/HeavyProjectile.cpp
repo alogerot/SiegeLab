@@ -3,7 +3,7 @@
 
 HeavyProjectile::HeavyProjectile()
 {
-	m_sphere.radius = 0.36;
+	configurePhysics();
 }
 
 HeavyProjectile::HeavyProjectile(base_transform_data _b_data, Vector3 _initial_velocity)

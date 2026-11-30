@@ -24,6 +24,22 @@ struct placement
 		pitch = 0;
 	}
 
+	placement(Vector3 _targ, cyclone::real _rad, float _yaw, float _pitch)
+	{
+		position = { 0,0,0 };
+		target = _targ;
+		radius = _rad;
+		height = 0;
+		speed = 0;
+		yaw = _yaw;
+		pitch = _pitch;
+	}
+
+	void setYaw(float _yaw)
+	{
+		yaw = _yaw;
+	}
+
 	void clear()
 	{
 		position = { 0,0,0 };
@@ -49,6 +65,7 @@ public:
 	void update(InputManager* input, float dt, Camera3D& camera) override;
 	void reset() override;
 	const Camera getCamera() override;
+	placement& getData();
 	void set_data(placement _data);
 };
 

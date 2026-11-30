@@ -3,6 +3,11 @@
 #include <raylib.h>
 class InputManager
 {
+	enum class E_Keys {
+		A = 0,
+		Count
+	};
+	int raylibKeys[(int)E_Keys::Count] = { KEY_A };
 public:
 
 
@@ -10,6 +15,7 @@ public:
 
 	Vector2 mouse_pos;
 	Vector2 mouse_delta;
+	bool keys[(int)E_Keys::Count];
 	std::map<int, bool> keys_down;
 	bool mouse_button_down[7];
 

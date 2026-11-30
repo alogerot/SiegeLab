@@ -14,6 +14,6 @@ public:
 
 	virtual const std::string getType() { return "Projectile"; }
 	void registerPhysics(/*world*/) override;
-	
+	cyclone::CollisionSphere getSphere();
 };
 

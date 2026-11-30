@@ -19,10 +19,10 @@ void TrajectoryPredictory::calculTrajectory(float _dt)
 	switch (m_launcher->shot_settings.projectile_kind)
 	{
 	case ProjectileKind::Light:
-		m_fake_shoot = new StandardProjectile(base_transform_data{ {m_canon_pos.x, m_canon_pos.y, m_canon_pos.z} }, vector);
+		m_fake_shoot = new StandardProjectile({ m_canon_pos }, vector);
 		break;
 	case ProjectileKind::Heavy:
-		m_fake_shoot = new HeavyProjectile(base_transform_data{ {m_canon_pos.x, m_canon_pos.y, m_canon_pos.z} }, vector);
+		m_fake_shoot = new HeavyProjectile({ m_canon_pos }, vector);
 		break;
 	}
 
@@ -44,6 +44,6 @@ void TrajectoryPredictory::drawTrajectory()
 {
 	for (Vector3 pos : m_point_pos)
 	{
-		DrawSphere(pos, 0.10, BLACK);
+		DrawSphere(pos, 0.075, BLACK);
 	}
 }

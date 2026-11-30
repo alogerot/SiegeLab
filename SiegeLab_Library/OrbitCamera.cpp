@@ -7,6 +7,12 @@ OrbitCamera::OrbitCamera(placement _init_data)
 	m_data = _init_data;
 }
 
+placement& OrbitCamera::getData()
+{
+	return m_data;
+}
+
+
 void OrbitCamera::update(InputManager* input, float dt, Camera3D& camera)
 {
 	if (input == nullptr)

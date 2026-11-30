@@ -10,7 +10,7 @@ private:
 
 
 public:
-	PillarBlock(base_transform_data,block_data _data);
+	PillarBlock(base_transform_data = base_transform_data{{0,0,0}}, block_data _data = block_data{3,1});
 	void draw() override;
 	void configurePhysics();
 };

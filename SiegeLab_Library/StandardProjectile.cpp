@@ -1,5 +1,12 @@
 #include "StandardProjectile.h"
 
+StandardProjectile::StandardProjectile()
+{
+	configurePhysics();
+}
+
+
+
 StandardProjectile::StandardProjectile(base_transform_data _b_data)
 {
 	m_model = LoadModelFromMesh(GenMeshSphere(0.28, 10, 10));

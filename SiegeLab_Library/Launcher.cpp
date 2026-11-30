@@ -56,7 +56,8 @@ Launcher::Launcher(float _yaw, float _pitch, float _projectile_speed, InputManag
 
 	projectile_speed = std::clamp(_projectile_speed, projectile_speed_min, projectile_speed_max);
 	scene = s;
-	s->setupCanon(this);
+	if(s !=nullptr)
+		s->setupCanon(this);
 }
 
 void Launcher::SetYaw(float angle)
@@ -137,12 +138,12 @@ void Launcher::shoot(float dt)
 	{
 	case ProjectileKind::Light:
 		std::cout << "shoot\n";
-		scene->create_Entity<StandardProjectile>(scene->get({ 0,0 })->getTransform(), shot_settings.direction * shot_settings.projectile_speed);
+		scene->create_Entity<StandardProjectile>(scene->getCanon()->getPosition(), shot_settings.direction * shot_settings.projectile_speed);
 		m_shoot_cd = 2;
 		break;
 	case ProjectileKind::Heavy:
 		std::cout << "shoot\n";
-		scene->create_Entity<HeavyProjectile>(scene->get({ 0,0 })->getTransform(), shot_settings.direction * shot_settings.projectile_speed);
+		scene->create_Entity<HeavyProjectile>(scene->getCanon()->getPosition(), shot_settings.direction * shot_settings.projectile_speed);
 		m_shoot_cd = 2;
 	} 
 }

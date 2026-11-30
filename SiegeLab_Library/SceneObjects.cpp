@@ -3,17 +3,22 @@
 
 SceneObjects::SceneObjects()
 {
-    
+
 }
 
 void SceneObjects::setupCanon(Launcher* _launcher)
 {
-    create_Entity<Canon>(base_transform_data{ { -4,2,0} }, _launcher);
+    m_canon_model = new Canon({ { -4,2,0} }, _launcher);
 }
 
 GameEntity* SceneObjects::get(EntityId _id)
 {
     return m_obj_pool.get(_id);
+}
+
+Canon* SceneObjects::getCanon()
+{
+    return m_canon_model;
 }
 
 void SceneObjects::requestRemove(EntityId _id)
@@ -28,6 +33,7 @@ void SceneObjects::flushRemovals()
 
 void SceneObjects::drawAll()
 {
+    m_canon_model->draw();
     m_obj_pool.draw();
 }
 

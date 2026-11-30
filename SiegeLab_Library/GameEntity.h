@@ -31,16 +31,22 @@ protected:
 
 	Model m_model;
 
+	
 public:
+
+	//Unit-Tests
+	int m_test_counter = 0;
+	virtual void draw() { m_test_counter++; };
+
+
+
 	virtual const std::string getType() { return "GameEntity"; }
-	virtual void draw() = 0;
-	virtual void registerPhysics(/*world*/) = 0;
-	virtual void update(float dt) = 0;
-	base_transform_data getTransform()
-	{
-		Vector3 pos(m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z);
-		return base_transform_data{ pos };
-	}
+	virtual void registerPhysics(/*world*/) {};
+	virtual void update(float dt) {};
+	base_transform_data getTransform();
+	Model getModel();
+	cyclone::RigidBody getRigidBody();
+
 	
 };
 

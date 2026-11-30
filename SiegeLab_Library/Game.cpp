@@ -29,7 +29,7 @@ void Game::Run()
     
     Launcher launcher(0.f, 54.f, 15.f, &input, ProjectileKind::Light,&sceneObjects);
     EntityId id = sceneObjects.create_Entity<StandardProjectile>(base_transform_data{ {-10,4,1} }, Vector3{12,2,1});
-    TrajectoryPredictory traj(&launcher, sceneObjects.get({0,0})->getTransform());
+    TrajectoryPredictory traj(&launcher,sceneObjects.getCanon()->getPosition());
 
 
     LevelBuilder level;

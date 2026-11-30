@@ -9,6 +9,7 @@ private:
 
 
 public:
+	StandardProjectile();
 	StandardProjectile(base_transform_data);
 	StandardProjectile(base_transform_data, Vector3);
 
