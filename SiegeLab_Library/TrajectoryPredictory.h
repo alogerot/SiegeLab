@@ -13,7 +13,8 @@ private:
 	Launcher* m_launcher;
 	Projectile* m_fake_shoot;
 	std::vector<Vector3> m_point_pos;
-
+	float timer = 0;
+	ShotSettings m_old_shoot_settings;
 
 public:
 

@@ -40,6 +40,21 @@ void StandardProjectile::configurePhysics()
 	m_body.setDamping(0.8,0.8);
 }
 
+void StandardProjectile::update(float dt)
+{
+	m_body.setAwake();
+	if (m_body.getPosition().y > 0.28)
+		m_body.addForce(cyclone::Vector3::GRAVITY);
+	else
+	{
+		cyclone::Vector3 vel = m_body.getVelocity();
+		vel.y = 0;
+		m_body.setVelocity(vel);
+	}
+
+	m_body.integrate(dt);
+}
+
 
 
 

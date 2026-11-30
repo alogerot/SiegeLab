@@ -12,6 +12,15 @@ public:
 	ShotSettings();
 	ShotSettings(ProjectileKind _kind);
 	
+	bool operator==(ShotSettings shot)
+	{
+		bool test1 = (this->direction.x == shot.direction.x
+			&& this->direction.y == shot.direction.y
+			&& this->direction.z == shot.direction.z);
+		bool test2 = (projectile_speed == shot.projectile_speed);
+		bool test3 = (projectile_kind == shot.projectile_kind);
+		return test1 && test2 && test3;
+	}
 	Vector3 direction{1,0,0};
 private:
 };

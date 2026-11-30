@@ -10,6 +10,8 @@ TrajectoryPredictory::TrajectoryPredictory(Launcher* _launcher,base_transform_da
 
 void TrajectoryPredictory::calculTrajectory(float _dt)
 {
+	if (m_old_shoot_settings == m_launcher->shot_settings)
+		return;
 	m_point_pos.clear();
 	Vector3 vector = Vector3Scale(m_launcher->shot_settings.direction,
 		m_launcher->shot_settings.projectile_speed);
@@ -23,10 +25,16 @@ void TrajectoryPredictory::calculTrajectory(float _dt)
 		break;
 	}
 
-	for (int i = 0; i < 200;i++)
+	m_old_shoot_settings = m_launcher->shot_settings;
+	while(m_point_pos.size()<10)
 	{
+		if (timer <= 0)
+		{
+			m_point_pos.push_back(m_fake_shoot->getTransform().position);
+			timer = _dt * 10;
+		}
 		m_fake_shoot->update(_dt);
-		m_point_pos.push_back(m_fake_shoot->getTransform().position);
+		timer -= _dt;
 		/*ajout des checks pour le stop prédi a faire*/
 	}
 }

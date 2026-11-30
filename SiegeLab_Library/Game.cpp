@@ -44,7 +44,7 @@ void Game::Run()
     {
         input.Update();
         launcher.Update(GetFrameTime());
-        traj.calculTrajectory(GetFrameTime()*10);
+        traj.calculTrajectory(GetFrameTime());
         // Update
         //----------------------------------------------------------------------------------
         // TODO: Update your variables here
