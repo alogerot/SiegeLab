@@ -7,11 +7,11 @@ class SceneObjects
 {
 private:
 	ObjectPool<GameEntity, 10> m_obj_pool;
-	PhysicsWorld world;
+	PhysicsWorld* world;
 
 public:
 
-
+	void SetPhysicWorld(PhysicsWorld* _world) { world = _world; };
 	template<typename Type, typename... Args>
 	EntityId create_Entity(Args&& ... _args);
 

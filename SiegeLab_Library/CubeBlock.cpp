@@ -8,6 +8,8 @@ CubeBlock::CubeBlock(base_transform_data _b_data, float _size)
 	m_collision_box.halfSize = cyclone::Vector3(_size,_size,_size)*0.5;
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
+
+	configurePhysics();
 }
 
 void CubeBlock::draw()
@@ -17,9 +19,15 @@ void CubeBlock::draw()
 		0, Vector3{ 1.0f, 1.0f, 1.0f }, BLUE);
 }
 
+void CubeBlock::Destroy()
+{
+	UnloadModel(m_model);
+}
+
 void CubeBlock::configurePhysics()
 {
 	m_body.setMass(1.5);
+	m_collision_box.body = &m_body;
 }
 
 

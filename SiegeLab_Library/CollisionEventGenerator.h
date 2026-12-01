@@ -15,7 +15,7 @@ struct CollisionEvent
 class CollisionEventGenerator
 {
 public:
-	std::vector<CollisionEvent> events;
+	std::vector<CollisionEvent> events{};
 	void Generate(std::vector<ContactSnapshot>& snapshots);
 	void Reset();
 };

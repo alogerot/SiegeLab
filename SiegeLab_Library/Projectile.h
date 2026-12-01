@@ -5,7 +5,7 @@ class Projectile : public GameEntity
 {
 protected:
 
-	cyclone::CollisionSphere m_sphere;
+	cyclone::CollisionSphere m_sphere{};
 
 public:
 

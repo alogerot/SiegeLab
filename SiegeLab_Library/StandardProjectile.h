@@ -10,7 +10,7 @@ private:
 
 public:
 	StandardProjectile(base_transform_data);
-
+	void Destroy()override;
 	const std::string getType() override;
 	void draw() override;
 	void Update(float dt)override {};

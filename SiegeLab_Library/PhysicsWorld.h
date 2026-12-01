@@ -46,6 +46,7 @@ private:
 	void Reset();
 	void Integrate(float dt);
 public:
+	~PhysicsWorld();
 	PhysicsWorld(int _max_contact = 100, int _iteration = 10, cyclone::real = 0.01, cyclone::real = 0.01);
 	void RegisterSphere(EntityId _id,cyclone::RigidBody* _body,
 		cyclone::CollisionSphere* _sphere );
@@ -57,6 +58,7 @@ public:
 	void Step(float dt);
 	int GetRegistrationCount() { return registrations.size(); }
 
+	cyclone::Contact contact_array{};
 	cyclone::CollisionData data;
 	cyclone::ContactResolver contactResolver;
 	CollisionEventGenerator* event_generator;

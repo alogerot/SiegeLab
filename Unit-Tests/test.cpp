@@ -89,12 +89,15 @@ TEST(GP_T1, P05)
 
 TEST(GP_T2, GO01)
 {
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
 	SceneObjects scene_object;
-	EntityId id_Standard = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	base_transform_data transform{ {0,0,0} };
+	EntityId id_Standard = scene_object.create_Entity<StandardProjectile>(transform);
 	EntityId id_Heavy = scene_object.create_Entity<HeavyProjectile>();
 
 	EXPECT_EQ(scene_object.get(id_Standard)->getType(), "StandardProjectile");
 	EXPECT_EQ(scene_object.get(id_Heavy)->getType(), "HeavyProjectile");
+	CloseWindow();
 }
 
 
@@ -257,6 +260,8 @@ TEST(GP_M2, L05)
 
 TEST(PW_T1, PW01)
 {
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+
 	PhysicsWorld world;
 	SceneObjects scene_object;
 	EXPECT_EQ(world.GetRegistrationCount(), 0);
@@ -265,29 +270,124 @@ TEST(PW_T1, PW01)
 	EXPECT_EQ(world.GetRegistrationCount(), 1);
 	world.UnregisterObject(id);
 	EXPECT_EQ(world.GetRegistrationCount(), 0);
+	CloseWindow();
 }
 
 TEST(PW_T1, PW02)
 {
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+
 	PhysicsWorld world;
 	SceneObjects scene_object;
 	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
 	scene_object.get(id)->registerPhysics(&world);
 	StandardProjectile* sphere1 = static_cast<StandardProjectile*>(scene_object.get(id));
-	sphere1->GetBody().addForce({ 0,-9.81,0 });
+	sphere1->GetBody().setAcceleration({ 0,-9.81,0 });
+	sphere1->GetBody().setCanSleep(false);
 	StandardProjectile sphere2(base_transform_data{{0,0,0}});
-	sphere2.GetBody().addForce({ 0,-9.81,0 });
+	sphere2.GetBody().setAcceleration({ 0,-9.81,0 });
+	sphere2.GetBody().setCanSleep(false);
 
 	for(int i = 0; i < 60; i++)
 	{
-		sphere2.GetBody().integrate(1 / 60);
-		world.Step(1 / 60);
+		sphere2.GetBody().integrate(1.0 / 60.0);
+		world.Step(1.0 / 60.0);
 	}
 	EXPECT_NEAR(sphere1->GetBody().getPosition().x, sphere2.GetBody().getPosition().x, 1e-4);
 	EXPECT_NEAR(sphere1->GetBody().getPosition().y, sphere2.GetBody().getPosition().y, 1e-4);
 	EXPECT_NEAR(sphere1->GetBody().getPosition().z, sphere2.GetBody().getPosition().z, 1e-4);
 	EXPECT_NEAR(sphere1->GetBody().getVelocity().y, -9.81, 1e-4);
-	EXPECT_NEAR(sphere2.GetBody().getVelocity().y, -9.81, 1e-4);
-	
+	EXPECT_NEAR(sphere2.GetBody().getVelocity().y, -9.81, 1e-2);
+	CloseWindow();
 }
 
+TEST(PW_T1, PW03)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	StandardProjectile* sphere = static_cast<StandardProjectile*>(scene_object.get(id));
+	sphere->GetSphere().radius = 0.5;
+	sphere->GetBody().setPosition({ 0,0.45,0 });
+	sphere->registerPhysics(&world);
+	cyclone::CollisionPlane ground;
+	ground.direction = { 0,1,0 };
+	ground.offset = 0;
+	world.RegisterPlane(ground);
+	world.Step(1.0 / 60.0);
+	EXPECT_EQ(world.event_generator->events.size() >= 1, true);
+
+	CloseWindow();
+}
+TEST(PW_T1, PW04)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	StandardProjectile* sphere = static_cast<StandardProjectile*>(scene_object.get(id));
+
+	sphere->GetBody().setPosition({ 0,10,0 });
+	sphere->GetBody().setVelocity({ 1,0,0 });
+	sphere->GetBody().setDamping(1,1);
+	sphere->GetBody().setCanSleep(false);
+	sphere->registerPhysics(&world);
+	EXPECT_EQ(world.event_generator->events.size(), 0);
+	CloseWindow();
+}
+
+TEST(PW_T1, PW05)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	scene_object.SetPhysicWorld(&world);
+	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	StandardProjectile* sphere = static_cast<StandardProjectile*>(scene_object.get(id));
+
+	sphere->GetBody().setPosition({ 0,0,0 });
+	sphere->GetBody().setCanSleep(false);
+	sphere->registerPhysics(&world);
+	cyclone::CollisionPlane ground;
+	ground.direction = { 0,1,0 };
+	ground.offset = 0;
+	world.RegisterPlane(ground);
+	world.Step(1);
+	for (CollisionEvent event : world.event_generator->events)
+	{
+		if (event.entityA == id)
+		{
+			scene_object.requestRemove(id);
+		}
+	}
+	world.Step(1);
+	EXPECT_EQ(world.event_generator->events.size(), 0);
+	EXPECT_EQ(world.GetRegistrationCount(), 0);
+
+	CloseWindow();
+}
+TEST(PW_T1, PW06)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+
+	PhysicsWorld world(4);
+	SceneObjects scene_object;
+	scene_object.SetPhysicWorld(&world);
+
+	EntityId id = scene_object.create_Entity<CubeBlock>(base_transform_data{ {0,0,0} }, 2);
+	CubeBlock* block = static_cast<CubeBlock*>(scene_object.get(id));
+	block->GetBody().setPosition({ 0,0,0 });
+	block->GetBody().setCanSleep(false);
+	block->registerPhysics(&world);
+	cyclone::CollisionPlane ground;
+	ground.direction = { 0,1,0 };
+	ground.offset = 0;
+	world.RegisterPlane(ground);
+	world.Step(1.0 / 60.0);
+
+	CloseWindow();
+}

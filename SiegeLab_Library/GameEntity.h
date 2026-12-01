@@ -36,6 +36,7 @@ public:
 	virtual const std::string getType() { return "GameEntity"; }
 	virtual void draw() = 0;
 	virtual void Update(float dt) {};
+	virtual void Destroy() {};
 	virtual void registerPhysics(PhysicsWorld* world) = 0;
 	void SetId(EntityId _id);
 };

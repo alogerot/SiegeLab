@@ -18,5 +18,8 @@ public:
 
 	virtual void draw() = 0;
 	void registerPhysics(PhysicsWorld* world) override;
+
+	//c'est juste pour le test unitaire
+	cyclone::RigidBody& GetBody() { return m_body; };
 };
 

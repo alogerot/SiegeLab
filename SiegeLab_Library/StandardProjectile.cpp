@@ -9,8 +9,12 @@ StandardProjectile::StandardProjectile(base_transform_data _b_data)
 	m_body.setRotation(rota);
 	m_body.setDamping(1,1);
 
-	m_sphere.body->setPosition(pos);
 	configurePhysics();
+}
+
+void StandardProjectile::Destroy()
+{
+	UnloadModel(m_model);
 }
 
 const std::string StandardProjectile::getType()
@@ -29,6 +33,8 @@ void StandardProjectile::configurePhysics()
 {
 	m_body.setMass(1);
 	m_sphere.radius = 0.28;
+	m_sphere.body = &m_body;
+
 }
 
 cyclone::RigidBody& StandardProjectile::GetBody()

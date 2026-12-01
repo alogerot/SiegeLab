@@ -5,6 +5,10 @@ struct EntityId
 {
 	int slot;
 	int generation;
+	bool operator==(EntityId other)
+	{
+		return this->generation == other.generation && this->slot == other.slot;
+	}
 };
 
 
