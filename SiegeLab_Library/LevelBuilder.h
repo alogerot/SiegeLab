@@ -1,5 +1,7 @@
 #pragma once
-#include "SceneObjects.h"
+
+
+class SceneObjects;
 
 class LevelBuilder
 {

@@ -10,6 +10,7 @@
 #include "TrajectoryPredictory.h"
 #include <raylib.h>
 #include "Canon.h"
+#include "GameController.h"
 
 void Game::Run()
 {
@@ -19,21 +20,10 @@ void Game::Run()
     const int screenHeight = 450;
 
     InitWindow(screenWidth, screenHeight, "raylib [core] example - 3d camera mode");
-    InputManager input;
-	CameraManager camManager(0, &input);
-    // Define the camera to look into our 3d world
-    Camera3D camera = camManager.getCamera();
+ 
+    SceneObjects sceneObjects;
+    GameController gameController(&sceneObjects);
 
-
-	SceneObjects sceneObjects;
-    
-    Launcher launcher(0.f, 54.f, 15.f, &input, ProjectileKind::Light,&sceneObjects);
-    EntityId id = sceneObjects.create_Entity<StandardProjectile>(base_transform_data{ {-10,4,1} }, Vector3{12,2,1});
-    TrajectoryPredictory traj(&launcher,sceneObjects.getCanon()->getPosition());
-
-
-    LevelBuilder level;
-    level.buildPillarCube(sceneObjects);
 
 
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
@@ -42,36 +32,13 @@ void Game::Run()
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
     {
-        input.Update();
-        launcher.Update(GetFrameTime());
-        traj.calculTrajectory(GetFrameTime());
-        // Update
-        //----------------------------------------------------------------------------------
-        // TODO: Update your variables here
-        //----------------------------------------------------------------------------------
-
-        // Draw
-        //----------------------------------------------------------------------------------
         BeginDrawing();
 
         ClearBackground(RAYWHITE);
 
-        camManager.update(GetFrameTime(), camera);
-        BeginMode3D(camera);
-
-        traj.drawTrajectory();
-        sceneObjects.drawAll();
-        sceneObjects.updateAll(GetFrameTime());
-        DrawGrid(10, 1.0f);
-
-        EndMode3D();
-
-        DrawText("Welcome to the third dimension!", 10, 40, 20, DARKGRAY);
-
-        DrawFPS(10, 10);
+        gameController.processInput();
 
         EndDrawing();
-        //----------------------------------------------------------------------------------
     }
 
     // De-Initialization
