@@ -9,7 +9,7 @@ class Canon;
 
 class SceneObjects
 {
-	ObjectPool<GameEntity, 10> m_obj_pool;
+	ObjectPool<GameEntity, 100> m_obj_pool;
 	Canon* m_canon_model;
 
 public:

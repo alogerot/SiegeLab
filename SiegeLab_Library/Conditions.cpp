@@ -1,0 +1,19 @@
+#include "Conditions.h"
+#include "InputManager.h"
+
+
+bool Conditions::GoingPlayingState(GameContext _context)
+{
+
+    Vector2 mouse_pos = _context.m_inputs->mouse_pos;
+    if (mouse_pos.x >= 25 && mouse_pos.x <= 125 &&
+        mouse_pos.y >= 25 && mouse_pos.y <= 75 &&
+        _context.m_inputs->mouse_button_down[MOUSE_LEFT_BUTTON] == true)
+        return true;
+    return false;
+}
+
+bool Conditions::GoingGameOverState(GameContext _context)
+{
+    return false;
+}
