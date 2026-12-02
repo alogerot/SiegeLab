@@ -24,6 +24,8 @@ void Game::Run()
     Camera3D camera = camManager.getCamera();
 
     PhysicsWorld world;
+    world.RegisterPlane(cyclone::CollisionPlane{ .direction = {0,1,0}, .offset = 0 });
+
 	SceneObjects sceneObjects;
     sceneObjects.SetPhysicWorld(&world);    //zaworldo
     DamageSysteme damageSysteme(&sceneObjects);
@@ -32,19 +34,20 @@ void Game::Run()
     level.BuildDestructionCage(sceneObjects, damageSysteme);
     
 
-
+    sceneObjects.Start();
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second
     //--------------------------------------------------------------------------------------
 
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
     {
-        float dt = GetFrameTime() * 0.001;
+        float dt = 1.0 / 60.0;
         // Update
         //----------------------------------------------------------------------------------
         // TODO: Update your variables here
         //----------------------------------------------------------------------------------
         input.Update();
+        sceneObjects.Update(dt);
         world.Step(dt);
 
         // Draw

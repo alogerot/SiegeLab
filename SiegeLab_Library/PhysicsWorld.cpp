@@ -23,7 +23,7 @@ void PhysicsWorld::CheckCollision()
 		}
 		for (cyclone::CollisionPlane& plane : planes)
 		{
-			if (data.contactsLeft > 0 && registrations[i].is_fixed)
+			if (data.contactsLeft > 0 && !registrations[i].is_fixed)
 				CheckPlaneCollision(registrations[i], plane, detector, data);
 		}
 	}
@@ -79,7 +79,7 @@ void PhysicsWorld::CheckPlaneCollision(PhysicsRegistration& _registery,
 
 	if (result != 0)
 	{
-		cyclone::Contact* contact = data.contactArray - 1;
+		cyclone::Contact* contact = data.contacts - 1;
 		snapshots.push_back(ContactSnapshot
 			{
 				.entityA = _registery.id,
@@ -172,7 +172,6 @@ void PhysicsWorld::Integrate(float dt)
 	for (PhysicsRegistration registration : registrations)
 	{
 		registration.body->integrate(dt);
-		registration.colliderPtr->body->setPosition(registration.body->getPosition());
-
+		registration.colliderPtr->calculateInternals();
 	}
 }

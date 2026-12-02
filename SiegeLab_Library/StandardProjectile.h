@@ -13,7 +13,7 @@ public:
 	void Destroy()override;
 	const std::string getType() override;
 	void draw() override;
-	void Update(float dt)override {};
+	void Update(float dt)override;
 	void configurePhysics();
 
 	//c'est juste pour le test unitaire

@@ -21,6 +21,7 @@ public:
 	void flushRemovals();
 
 	void Start();
+	void Update(float dt);
 	void drawAll();
 };
 

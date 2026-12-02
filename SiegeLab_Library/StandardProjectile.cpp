@@ -29,6 +29,11 @@ void StandardProjectile::draw()
 		0, Vector3{ 1.0f, 1.0f, 1.0f }, RED);
 }
 
+void StandardProjectile::Update(float dt)
+{
+	//m_body.addForce({ 0,-9.81,0 });
+}
+
 void StandardProjectile::configurePhysics()
 {
 	m_body.setMass(1);

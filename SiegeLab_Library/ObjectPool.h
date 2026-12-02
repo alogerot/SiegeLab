@@ -38,6 +38,7 @@ public:
 	Type* get(EntityId _id);
 	void destroy(EntityId _id);
 	void clear();
+	void Update(float dt);
 	void draw();
 	void RegisterPhysics(PhysicsWorld* world);
 };

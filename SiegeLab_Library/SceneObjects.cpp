@@ -26,6 +26,11 @@ void SceneObjects::Start()
     m_obj_pool.RegisterPhysics(world);
 }
 
+void SceneObjects::Update(float dt)
+{
+    m_obj_pool.Update(dt);
+}
+
 void SceneObjects::drawAll()
 {
     m_obj_pool.draw();

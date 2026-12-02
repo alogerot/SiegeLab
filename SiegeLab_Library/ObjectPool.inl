@@ -44,6 +44,16 @@ void ObjectPool<Type, max_size>::clear()
 }
 
 template<typename Type, int max_size>
+inline void ObjectPool<Type, max_size>::Update(float dt)
+{
+	for (int i = 0; i < max_size; i++)
+	{
+		if (m_obj_Pool[i].data != nullptr)
+			m_obj_Pool[i].data->Update(dt);
+	}
+}
+
+template<typename Type, int max_size>
 inline void ObjectPool<Type, max_size>::draw()
 {
 	for (int i = 0; i < max_size; i++)
