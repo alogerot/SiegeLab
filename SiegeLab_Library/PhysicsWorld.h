@@ -8,6 +8,8 @@
 #include "CollisionEventDispatcher.h"
 class CollisionEventGenerator;
 class CollisionEventDispatcher;
+template<typename Type, int max_size>
+class ObjectPool;
 enum class ShapeKind
 {
 	NONE,BOX,SPHERE

@@ -419,7 +419,6 @@ TEST(GP_T8, CA_02)
 	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
 	SceneObjects scene_object;
 	DamageSysteme systeme(&scene_object);
-	systeme.scene = &scene_object;
 	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
 	EntityId id2 = scene_object.create_Entity<CubeBlock>(base_transform_data{ { 0,0,0 } }, 2);
 	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
@@ -434,4 +433,89 @@ TEST(GP_T8, CA_02)
 
 	EXPECT_TRUE(scene_object.get(id2));
 	CloseWindow();
+}
+
+TEST(GP_T8, CA_03)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+	SceneObjects scene_object;
+	DamageSysteme systeme(&scene_object);
+	CollisionEventGenerator generator;
+	CollisionEventDispatcher dispatcher;
+	dispatcher.Subscribe(&systeme);
+
+	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
+	EntityId id2 = scene_object.create_Entity<CubeBlock>(base_transform_data{ { 0,0,0 } }, 2);
+	ContactSnapshot snapshot{ .entityA = id1, .entityB = id2, .point = {0,0,0}, .normal = {1,0,0}, .closingSpeed = 0.02 };
+	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
+	std::vector<ContactSnapshot> snapshots = { snapshot };
+	for (int i = 0; i < 120;i++)
+	{
+		generator.Generate(snapshots);
+		dispatcher.Publish(generator.events);
+	}
+
+	EXPECT_EQ(scene_object.get(id1), block);
+	EXPECT_TRUE(scene_object.get(id2));
+
+	CloseWindow();
+}
+
+TEST(GP_T8, CA_04)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+	SceneObjects scene_object;
+	DamageSysteme systeme(&scene_object);
+	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
+	EntityId id2 = scene_object.create_Entity<StandardProjectile>(base_transform_data{ { 0,0,0 } });
+	EntityId id3 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
+	EntityId id4 = scene_object.create_Entity<CubeBlock>(base_transform_data{ { 0,0,0 } }, 2);
+	DestructionBlock* block1 = static_cast<DestructionBlock*>(scene_object.get(id1));
+	DestructionBlock* block2 = static_cast<DestructionBlock*>(scene_object.get(id3));
+
+	systeme.AddBlock(block1);
+	systeme.AddBlock(block2);
+	CollisionEvent event1{ .phase = Phase::Enter, .entityA = id1, .entityB = id2, .impactSpeed = 4.0 };
+	CollisionEvent event2{ .phase = Phase::Enter, .entityA = id3, .entityB = id4, .impactSpeed = 4.0 };
+
+	systeme.OnCollision(event1);
+	systeme.OnCollision(event2);
+
+	EXPECT_EQ(scene_object.get(id1), nullptr);
+	EXPECT_EQ(scene_object.get(id3), nullptr);
+	EXPECT_TRUE(scene_object.get(id2));
+	EXPECT_TRUE(scene_object.get(id4));
+	CloseWindow();
+}
+
+TEST(GP_T8, CA_05)
+{
+	// je comrends pas comment verifier puisqu'on fait tout dans request removal
+	// parce que je bosse dans le mauvais sens 
+}
+TEST(GP_T8, CA_06)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	scene_object.SetPhysicWorld(&world);
+	DamageSysteme systeme(&scene_object);
+	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
+	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
+	block->GetBody().setInverseMass(0);
+	systeme.AddBlock(id1);
+	scene_object.Start();
+	cyclone::CollisionPlane plane;
+	plane.direction = { 0,1,0 };
+	plane.offset = 0;
+
+	EXPECT_EQ(world.GetRegistrationCount(), 1);
+	for (int i = 0; i < 600;i++)
+	{
+		world.Step(1.0 / 60.0);
+		EXPECT_EQ(world.event_generator->events.size(), 0);
+	}
+
+
+	
 }

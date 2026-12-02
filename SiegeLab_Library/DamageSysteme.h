@@ -9,6 +9,7 @@ private:
 public:
 	DamageSysteme(SceneObjects* _scene_objects);
 	void AddBlock(DestructionBlock* block);
+	void AddBlock(EntityId id);
 	void OnCollision(CollisionEvent event)override;
 	SceneObjects* scene;
 };

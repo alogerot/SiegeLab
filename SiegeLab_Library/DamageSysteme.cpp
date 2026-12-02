@@ -7,22 +7,26 @@ DamageSysteme::DamageSysteme(SceneObjects* _scene_objects):scene(_scene_objects)
 {
 }
 
-void DamageSysteme::AddBlock(DestructionBlock* block)
+void DamageSysteme::AddBlock(DestructionBlock* _block)
 {
-	blocks.push_back(block);
+	blocks.push_back(_block);
+}
+void DamageSysteme::AddBlock(EntityId _id)
+{
+	blocks.push_back(static_cast<DestructionBlock*>(scene->get(_id)));
 }
 
-void DamageSysteme::OnCollision(CollisionEvent event)
+void DamageSysteme::OnCollision(CollisionEvent _event)
 {
 
 	for (DestructionBlock* block : blocks)
 	{
-		if (block->GetId() == event.entityA)
+		if (block->GetId() == _event.entityA)
 		{
-			if (event.impactSpeed >= block->breakThreshold)
+			if (_event.impactSpeed >= block->breakThreshold)
 			{
-				scene->requestRemove(event.entityA);
-				auto it = std::find_if(blocks.begin(), blocks.end(), [event](DestructionBlock* block) {return event.entityA == block->GetId();});
+				scene->requestRemove(_event.entityA);
+				auto it = std::find_if(blocks.begin(), blocks.end(), [_event](DestructionBlock* block) {return _event.entityA == block->GetId();});
 				if (it != blocks.end())blocks.erase(it);
 				continue;
 			}

@@ -1,5 +1,6 @@
 #pragma once
 #include <vector>
+//#include "PhysicsWorld.h"
 
 struct EntityId
 {
@@ -12,7 +13,7 @@ struct EntityId
 };
 
 
-
+class PhysicsWorld;
 template<typename Type, int max_size>
 class ObjectPool
 {
@@ -38,6 +39,7 @@ public:
 	void destroy(EntityId _id);
 	void clear();
 	void draw();
+	void RegisterPhysics(PhysicsWorld* world);
 };
 
 

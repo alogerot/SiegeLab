@@ -11,9 +11,10 @@ public:
 
 class CollisionEventDispatcher
 {
+private:
+	std::vector<ICollisionListener*>listeners;
 public:
 	int max_token = 0;
-	std::vector<ICollisionListener*>listeners;
 	void Subscribe(ICollisionListener* listener);
 	void Unsubscribe(int token);
 	void Publish(std::vector<CollisionEvent>events);

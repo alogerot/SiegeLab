@@ -23,7 +23,7 @@ void PhysicsWorld::CheckCollision()
 		}
 		for (cyclone::CollisionPlane& plane : planes)
 		{
-			if (data.contactsLeft > 0)
+			if (data.contactsLeft > 0 && registrations[i].is_fixed)
 				CheckPlaneCollision(registrations[i], plane, detector, data);
 		}
 	}

@@ -10,7 +10,7 @@ DestructionBlock::DestructionBlock(base_transform_data _b_data, block_data _data
 	m_body.setRotation(rota);
 	m_body.setDamping(1,1);
 
-	
+	m_collision_box.body = &m_body;
 	configurePhysics();
 }
 

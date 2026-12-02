@@ -21,6 +21,11 @@ void SceneObjects::flushRemovals()
 	m_obj_pool.clear();
 }
 
+void SceneObjects::Start()
+{
+    m_obj_pool.RegisterPhysics(world);
+}
+
 void SceneObjects::drawAll()
 {
     m_obj_pool.draw();

@@ -20,6 +20,7 @@ public:
 	void requestRemove(EntityId _id);
 	void flushRemovals();
 
+	void Start();
 	void drawAll();
 };
 
