@@ -1,7 +1,7 @@
 #include "PillarBlock.h"
 
 
-PillarBlock::PillarBlock(base_transform_data _b_data,block_data _data)
+PillarBlock::PillarBlock(BaseTransformData _b_data,BlockData _data)
 {
 
 	m_model = LoadModelFromMesh(GenMeshCube(_data.radius, _data.height, _data.radius));
@@ -12,7 +12,7 @@ PillarBlock::PillarBlock(base_transform_data _b_data,block_data _data)
 	configurePhysics();
 }
 
-void PillarBlock::draw()
+void PillarBlock::Draw()
 {
 	Vector3 pos{ m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z };
 	DrawModelEx(m_model, pos, Vector3{0.5f, 1.0f, 0.0f},

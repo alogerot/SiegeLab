@@ -2,12 +2,12 @@
 #include <algorithm>
 
 
-OrbitCamera::OrbitCamera(placement _init_data)
+OrbitCamera::OrbitCamera(Placement _init_data)
 {
 	m_data = _init_data;
 }
 
-placement& OrbitCamera::getData()
+Placement& OrbitCamera::GetData()
 {
 	return m_data;
 }
@@ -17,16 +17,16 @@ void OrbitCamera::Update(InputManager* input, float dt, Camera3D& camera)
 {
 	if (input)
 	{
-		if (input->mouse_button_down[MOUSE_BUTTON_RIGHT])
+		if (input->m_mouse_button_down[MOUSE_BUTTON_RIGHT])
 		{
-			m_data.yaw -= input->mouse_delta.x * 1/m_data.speed ;
-			m_data.pitch += input->mouse_delta.y * 1/m_data.speed ;
+			m_data.yaw -= input->m_mouse_delta.x * 1/m_data.speed ;
+			m_data.pitch += input->m_mouse_delta.y * 1/m_data.speed ;
 		}
-		else if (input->keys_down[KEY_RIGHT])
+		else if (input->m_keys_down[KEY_RIGHT])
 			m_data.yaw += m_data.speed * dt;
-		else if (input->keys_down[KEY_LEFT])
+		else if (input->m_keys_down[KEY_LEFT])
 			m_data.yaw -= m_data.speed * dt;
-		m_data.radius -= input->mouse_wheel_delta * dt * 30;
+		m_data.radius -= input->m_mouse_wheel_delta * dt * 30;
 	}
 	m_data.radius = std::clamp(m_data.radius, m_data.min_radius, m_data.max_radius);
 	m_data.pitch = std::clamp(m_data.pitch, m_data.min_pitch, m_data.max_pitch);
@@ -38,20 +38,20 @@ void OrbitCamera::Update(InputManager* input, float dt, Camera3D& camera)
 					m_data.target.z + m_data.radius * cos(yaw) * cos(pitch)};
 	m_data.position = newPos;
 	
-	camera = getCamera();
+	camera = GetCamera();
 }
 
-void OrbitCamera::set_data(placement _data)
+void OrbitCamera::SetData(Placement _data)
 {
 	m_data = _data;
 }
 
-void OrbitCamera::reset()
+void OrbitCamera::Reset()
 {
-	m_data.clear();
+	m_data.Clear();
 }
 
-const Camera OrbitCamera::getCamera()
+Camera OrbitCamera::GetCamera()
 {
 	Camera camera = { 0 };
 	camera.position = m_data.position;

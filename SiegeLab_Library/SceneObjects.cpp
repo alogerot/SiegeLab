@@ -16,7 +16,7 @@ GameEntity* SceneObjects::get(EntityId _id)
     return m_obj_pool.get(_id);
 }
 
-Canon* SceneObjects::getCanon()
+Canon* SceneObjects::GetCanon()
 {
     return m_canon_model;
 }
@@ -33,7 +33,7 @@ void SceneObjects::flushRemovals()
 
 void SceneObjects::drawAll()
 {
-    m_canon_model->draw();
+    m_canon_model->Draw();
     m_obj_pool.draw();
 }
 

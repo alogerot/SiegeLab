@@ -2,28 +2,35 @@
 #include "InputManager.h"
 #include "SceneObjects.h"
 
-enum class ProjectileKind{Heavy, Light};
-class ShotSettings
+
+enum class ProjectileKind
 {
-public:
-	Vector3 m_origin;
-	float m_projectile_speed = 0;
-	ProjectileKind m_projectile_kind;
-	ShotSettings();
+	Heavy,
+	Light,
+};
+
+
+struct ShotSettings
+{
+	Vector3        origin = { 0.f, 0.f, 0.f };
+	float          projectile_speed = 0;
+	ProjectileKind projectile_kind = ProjectileKind::Light;
+	Vector3        direction = { 1.f, 0.f, 0.f };
+
+	ShotSettings() {};
 	ShotSettings(ProjectileKind _kind);
-	
+
 	bool operator==(ShotSettings shot)
 	{
-		bool test1 = (this->m_direction.x == shot.m_direction.x
-			&& this->m_direction.y == shot.m_direction.y
-			&& this->m_direction.z == shot.m_direction.z);
-		bool test2 = (m_projectile_speed == shot.m_projectile_speed);
-		bool test3 = (m_projectile_kind == shot.m_projectile_kind);
+		bool test1 = (this->direction.x == shot.direction.x
+			&& this->direction.y == shot.direction.y
+			&& this->direction.z == shot.direction.z);
+		bool test2 = (projectile_speed == shot.projectile_speed);
+		bool test3 = (projectile_kind == shot.projectile_kind);
 		return test1 && test2 && test3;
 	}
-	Vector3 m_direction{1,0,0};
-private:
 };
+
 
 
 class Launcher
@@ -51,7 +58,7 @@ public:
 
 	void Update(float dt);
 
-	void shoot(float dt);
+	void Shoot(float dt);
 private:
 
 	float m_shoot_cd;

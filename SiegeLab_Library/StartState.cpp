@@ -15,7 +15,7 @@ void StartState::Execute(GameContext _context, float _dt)
 {
 	_context.m_inputs->Update();
 
-	Vector2 mouse_pos = _context.m_inputs->mouse_pos;
+	Vector2 mouse_pos = _context.m_inputs->m_mouse_pos;
 	//Draw
 	Rectangle textRect(25, 25, 100,50);
 	if(CheckCollisionPointRec(mouse_pos,textRect))

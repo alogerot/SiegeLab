@@ -16,10 +16,10 @@ public:
 
 	SceneObjects();
 	template<typename Type, typename... Args>
-	EntityId create_Entity(Args&& ... _args);
+	EntityId CreateEntity(Args&& ... _args);
 	void setupCanon(Launcher* _launcher);
 	GameEntity* get(EntityId _id);
-	Canon* getCanon();
+	Canon* GetCanon();
 	void requestRemove(EntityId _id);
 	void flushRemovals();
 
@@ -29,7 +29,7 @@ public:
 
 
 template<typename Type,typename... Args>
-EntityId SceneObjects::create_Entity(Args&& ... _args)
+EntityId SceneObjects::CreateEntity(Args&& ... _args)
 {
 	return m_obj_pool.create<Type>(std::forward<Args>(_args)...);
 }

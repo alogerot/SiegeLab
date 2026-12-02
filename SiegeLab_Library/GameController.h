@@ -9,29 +9,22 @@
 
 class GameController
 {
-private:
-	Camera3D m_camera;
-	CameraManager* m_camera_manager;
-
-	Launcher* m_launcher;
-
-	InputManager* m_inputs;
-
-	TrajectoryPredictory* m_predictory;
-
-	LevelBuilder* m_levelBuilder;
-
-	GameContext m_game_context;
-	GameStateMachine<GameContext> m_state_machine;
-
 public:
+	explicit GameController(SceneObjects* _scene);
 
-	GameController(SceneObjects* _scene);
+	void                  ProcessInput();
+	void                  Restart();
 
+private:
+	using StateMachine = GameStateMachine<GameContext>;
 
-	void ProcessInput();
-	void Restart();
-
-
+	Camera3D              m_camera{};
+	CameraManager* m_camera_manager = nullptr;
+	Launcher* m_launcher = nullptr;
+	InputManager* m_inputs = nullptr;
+	TrajectoryPredictory* m_predictory = nullptr;
+	LevelBuilder* m_level_builder = nullptr;
+	GameContext           m_game_context;
+	StateMachine          m_state_machine;
 };
 

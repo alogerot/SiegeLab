@@ -5,11 +5,12 @@ class HeavyProjectile : public Projectile
 {
 public:
 	HeavyProjectile();
-	HeavyProjectile(BaseTransformData, Vector3);
+	HeavyProjectile(BaseTransformData _b_data, Vector3 _initial_velocity);
+
 	void RegisterPhysics(/*world*/) override;
-	void configurePhysics();
+	void ConfigurePhysics();
 	void Update(float _dt) override;
 	void Draw() override;
-	const std::string getType() override;
+	std::string GetType() override;
 };
 

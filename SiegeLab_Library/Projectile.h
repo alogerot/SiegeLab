@@ -2,18 +2,14 @@
 #include "GameEntity.h"
 
 
-
-
 class Projectile : public GameEntity
 {
-protected:
-
-	cyclone::CollisionSphere m_sphere;
-
 public:
+	void RegisterPhysics(/*world*/) override;
+	cyclone::CollisionSphere GetSphere() const;
+	virtual std::string GetType() { return "Projectile"; }
 
-	virtual const std::string getType() { return "Projectile"; }
-	void registerPhysics(/*world*/) override;
-	cyclone::CollisionSphere getSphere();
+protected:
+	cyclone::CollisionSphere m_sphere;
 };
 

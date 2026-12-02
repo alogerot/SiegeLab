@@ -1,7 +1,7 @@
 #pragma once
 #include "GameEntity.h"
 
-struct Block_Data
+struct BlockData
 {
 	float height;
 	float radius;
@@ -9,13 +9,11 @@ struct Block_Data
 
 class Block : public GameEntity
 {
-protected:
-
-	cyclone::CollisionBox m_collision_box;
-	
 public:
-
 	virtual void Draw() = 0;
 	void RegisterPhysics(/*world*/) override;
-};
 
+protected:
+	cyclone::CollisionBox m_collision_box;
+
+};

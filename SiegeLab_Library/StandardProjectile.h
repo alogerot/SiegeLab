@@ -13,7 +13,7 @@ public:
 	StandardProjectile(BaseTransformData);
 	StandardProjectile(BaseTransformData, Vector3);
 
-	const std::string getType() override;
+	std::string GetType() override;
 	void Draw() override;
 	void configurePhysics();
 	void Update(float _dt) override;

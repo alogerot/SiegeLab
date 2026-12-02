@@ -40,7 +40,7 @@ public:
 
 
 
-	virtual const std::string GetType() { return "GameEntity"; }
+	virtual std::string GetType() { return "GameEntity"; }
 	virtual void RegisterPhysics(/*world*/) {};
 	virtual void Update(float dt) {};
 	BaseTransformData GetTransform() const;

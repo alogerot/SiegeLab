@@ -1,8 +1,6 @@
 #include "InputManager.h"
 void InputManager::Update()
 {
-	for (int i = 0; i < (int)E_Keys::Count; ++i)
-		m_keys[i] = IsKeyDown(raylibKeys[i]);
 
 	GetKeyDown();
 	GetKeyRelease();

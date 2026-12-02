@@ -1,10 +1,11 @@
 #include "Projectile.h"
 
-void Projectile::registerPhysics()
+
+void Projectile::RegisterPhysics()
 {
 }
 
-cyclone::CollisionSphere Projectile::getSphere()
+cyclone::CollisionSphere Projectile::GetSphere() const
 {
-    return m_sphere;
+	return m_sphere;
 }

@@ -49,17 +49,17 @@ inline void ObjectPool<Type, max_size>::draw()
 	for (int i = 0; i < max_size; i++)
 	{
 		if (m_obj_Pool[i].data != nullptr)
-			m_obj_Pool[i].data->draw();
+			m_obj_Pool[i].data->Draw();
 	}
 }
 
 template<typename Type, int max_size>
-inline void ObjectPool<Type, max_size>::update(float dt)
+inline void ObjectPool<Type, max_size>::update(float _dt)
 {
 	for (int i = 0; i < max_size; i++)
 	{
 		if (m_obj_Pool[i].data != nullptr)
-			m_obj_Pool[i].data->update(dt);
+			m_obj_Pool[i].data->Update(_dt);
 	}
 }
 

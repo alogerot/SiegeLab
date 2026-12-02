@@ -3,15 +3,12 @@
 
 class CubeBlock : public Block
 {
-private:
-
-
-
-
 public:
-	CubeBlock(BaseTransformData = Vector3{0,0,0}, float _size = 1);
-	void Draw() override;
-	void ConfigurePhysics();
+    CubeBlock(
+        BaseTransformData _b_data = Vector3{ 0.f, 0.f, 0.f }, float _size = 1);
+
+    void Draw() override;
+    void ConfigurePhysics();
 };
 
 

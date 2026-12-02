@@ -13,10 +13,10 @@ void TrajectoryPredictory::calculTrajectory(float _dt)
 	if (m_old_shoot_settings == m_launcher->m_shot_settings)
 		return;
 	m_point_pos.clear();
-	Vector3 vector = Vector3Scale(m_launcher->m_shot_settings.m_direction,
-		m_launcher->m_shot_settings.m_projectile_speed);
+	Vector3 vector = Vector3Scale(m_launcher->m_shot_settings.direction,
+		m_launcher->m_shot_settings.projectile_speed);
 
-	switch (m_launcher->m_shot_settings.m_projectile_kind)
+	switch (m_launcher->m_shot_settings.projectile_kind)
 	{
 	case ProjectileKind::Light:
 		m_fake_shoot = new StandardProjectile({ m_canon_pos }, vector);

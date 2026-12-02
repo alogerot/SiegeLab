@@ -6,14 +6,10 @@
 #include <iostream>
 #include "Canon.h"
 
-ShotSettings::ShotSettings()
-{
-}
-ShotSettings::ShotSettings(ProjectileKind _kind):m_projectile_kind(_kind)
-{
-	
-}
 
+ShotSettings::ShotSettings(ProjectileKind _kind) : projectile_kind(_kind)
+{
+}
 
 void Launcher::RayVectorNormalize(Vector3& vector)
 {
@@ -21,25 +17,25 @@ void Launcher::RayVectorNormalize(Vector3& vector)
 	if (magnitude != 0)
 		vector /= magnitude;
 }
-void Launcher::SetAzimuth(float angle)
-{
-	angle = angle * PI / 180;
-	Matrix rotateMatrix = MatrixRotateY(angle);
-	
-	m_shot_settings.m_direction *= rotateMatrix;
 
-	RayVectorNormalize(m_shot_settings.m_direction);
+void Launcher::SetAzimuth(float _angle)
+{
+	float radians = _angle * PI / 180;
+	Matrix rotate_matrix = MatrixRotateY(radians);
+
+	m_shot_settings.direction *= rotate_matrix;
+
+	RayVectorNormalize(m_shot_settings.direction);
 }
 
 
-void Launcher::SetElevation(float angle)
+void Launcher::SetElevation(float _angle)
 {
-	angle = angle * PI / 180;
-	Matrix rotateMatrix = MatrixRotateZ(angle);
-	m_shot_settings.m_direction *= rotateMatrix;
+	float radians = _angle * PI / 180;
+	Matrix rotate_matrix = MatrixRotateZ(radians);
+	m_shot_settings.direction *= rotate_matrix;
 
-	RayVectorNormalize(m_shot_settings.m_direction);
-	
+	RayVectorNormalize(m_shot_settings.direction);
 }
 
 
@@ -116,34 +112,39 @@ void Launcher::Update(float dt)
 	if (m_input->m_keys_down[KEY_Z])
 		ChangePitch(m_rotation_speed * dt);
 	if (m_input->m_keys_down[KEY_A])
-		m_shot_settings.m_projectile_speed -= 4 * dt;
+		m_shot_settings.projectile_speed -= 4 * dt;
 	if (m_input->m_keys_down[KEY_E])
-		m_shot_settings.m_projectile_speed += 4 * dt;
+		m_shot_settings.projectile_speed += 4 * dt;
 	if (m_input->m_keys_down[KEY_ONE])
-		m_shot_settings.m_projectile_kind = ProjectileKind::Light;
+		m_shot_settings.projectile_kind = ProjectileKind::Light;
 	if (m_input->m_keys_down[KEY_TWO])
-		m_shot_settings.m_projectile_kind = ProjectileKind::Heavy;
+		m_shot_settings.projectile_kind = ProjectileKind::Heavy;
 	if (m_input->m_keys_down[KEY_SPACE])
-		shoot(dt);
+		Shoot(dt);
 	m_shoot_cd -= dt;
 }
 
-void Launcher::shoot(float dt)
+void Launcher::Shoot(float dt)
 {
 	if (m_shoot_cd > 0)
 	{
 		return;
 	}
-	switch (m_shot_settings.m_projectile_kind)
+	m_shoot_cd = 2;
+	Vector3 position = m_scene->GetCanon()->GetPosition();
+	Vector3 velocity =
+		m_shot_settings.direction * m_shot_settings.projectile_speed;
+	switch (m_shot_settings.projectile_kind)
 	{
 	case ProjectileKind::Light:
-		std::cout << "shoot\n";
-		m_scene->create_Entity<StandardProjectile>(m_scene->getCanon()->GetPosition(), m_shot_settings.m_direction * m_shot_settings.m_projectile_speed);
-		m_shoot_cd = 2;
+	{
+		m_scene->CreateEntity<StandardProjectile>(position, velocity);
 		break;
+	}
 	case ProjectileKind::Heavy:
-		std::cout << "shoot\n";
-		scene->create_Entity<HeavyProjectile>(scene->getCanon()->getPosition(), shot_settings.direction * shot_settings.projectile_speed);
-		m_shoot_cd = 2;
-	} 
+	{
+		m_scene->CreateEntity<HeavyProjectile>(position, velocity);
+		break;
+	}
+	}
 }

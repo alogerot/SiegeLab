@@ -3,61 +3,55 @@
 #include "ICameraController.h"
 #include "InputManager.h"
 
-struct placement
+struct Placement
 {
-	Vector3 position;
-	Vector3 target;
-	cyclone::real radius , min_radius, max_radius;
-	cyclone::real height;
-	cyclone::real speed;
-	cyclone::real yaw;
-	cyclone::real pitch, min_pitch, max_pitch;
+    Vector3 position = { 0.f, 0.f, 0.f };
+    Vector3 target = { 0.f, 0.f, 0.f };
+    cyclone::real radius = 0;
+    cyclone::real min_radius = 0;
+    cyclone::real max_radius = 0;
+    cyclone::real height = 0;
+    cyclone::real speed = 0;
+    cyclone::real yaw = 0;
+    cyclone::real pitch = 0;
+    cyclone::real min_pitch = 0;
+    cyclone::real max_pitch = 0;
 
-	placement(Vector3 _pos = { 0,0,0 },Vector3 _targ = { 0,0,0 },
-		cyclone::real _rad = 5,cyclone::real _min_rad = 4, cyclone::real _max_rad = 25,
-		cyclone::real _h = 0,cyclone::real _spd = 1, 
-		cyclone::real _min_pitch = 10, cyclone::real _max_pitch = 80)
-	{
-		position = _pos;
-		target = _targ;
-		radius = _rad;
-		min_radius = _min_rad;
-		max_radius = _max_rad;
-		height = _h;
-		speed = _spd;
-		yaw = 0;
-		pitch = 0;
-		min_pitch = _min_pitch;
-		max_pitch = _max_pitch;
-	}
+    Placement(
+        Vector3 _pos = { 0.f, 0.f, 0.f }, Vector3 _targ = { 0.f, 0.f, 0.f },
+        cyclone::real _rad = 5, cyclone::real _min_rad = 4,
+        cyclone::real _max_rad = 25, cyclone::real _h = 0,
+        cyclone::real _spd = 1, cyclone::real _min_pitch = 10,
+        cyclone::real _max_pitch = 80)
+        : position(_pos),
+        target(_targ),
+        radius(_rad),
+        min_radius(_min_rad),
+        max_radius(_max_rad),
+        height(_h),
+        speed(_spd),
+        yaw(0),
+        pitch(0),
+        min_pitch(_min_pitch),
+        max_pitch(_max_pitch)
+    {
+    }
 
 
+    void SetYaw(float _yaw)
+    {
+        yaw = _yaw;
+    }
 
-	placement(Vector3 _targ, cyclone::real _rad, float _yaw, float _pitch)
-	{
-		position = { 0,0,0 };
-		target = _targ;
-		radius = _rad;
-		height = 0;
-		speed = 0;
-		yaw = _yaw;
-		pitch = _pitch;
-	}
-
-	void setYaw(float _yaw)
-	{
-		yaw = _yaw;
-	}
-
-	void clear()
-	{
-		position = { 0,0,0 };
-		target = { 0,0,0 };
-		radius = -1;
-		speed = 0;
-		yaw = 0;
-		pitch = 0;
-	}
+    void Clear()
+    {
+        position = { 0.f, 0.f, 0.f };
+        target = { 0.f, 0.f, 0.f };
+        radius = -1;
+        speed = 0;
+        yaw = 0;
+        pitch = 0;
+    }
 };
 
 
@@ -65,17 +59,17 @@ class OrbitCamera : public ICameraController
 {
 private:
 
-	placement m_data;
+	Placement m_data;
 	
 
 public:
 	OrbitCamera();
-	OrbitCamera(placement _init_data);
+	OrbitCamera(Placement _init_data);
 	void Update(InputManager* input, float dt, Camera3D& camera) override;
 	void Reset() override;
-	const Camera GetCamera() override;
-	placement& getData();
-	void set_data(placement _data);
+	Camera GetCamera() override;
+	Placement& GetData();
+	void SetData(Placement _data);
 	float GetRadius();
 	float GetPitch();
 	float GetYaw();
