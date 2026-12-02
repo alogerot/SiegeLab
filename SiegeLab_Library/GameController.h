@@ -29,8 +29,8 @@ public:
 	GameController(SceneObjects* _scene);
 
 
-	void processInput();
-	void restart();
+	void ProcessInput();
+	void Restart();
 
 
 };

@@ -10,13 +10,13 @@ private:
 
 public:
 	StandardProjectile();
-	StandardProjectile(base_transform_data);
-	StandardProjectile(base_transform_data, Vector3);
+	StandardProjectile(BaseTransformData);
+	StandardProjectile(BaseTransformData, Vector3);
 
 	const std::string getType() override;
-	void draw() override;
+	void Draw() override;
 	void configurePhysics();
-	void update(float dt) override;
+	void Update(float _dt) override;
 	
 };
 

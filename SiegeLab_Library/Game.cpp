@@ -36,7 +36,7 @@ void Game::Run()
 
         ClearBackground(RAYWHITE);
 
-        gameController.processInput();
+        gameController.ProcessInput();
 
         EndDrawing();
     }

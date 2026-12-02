@@ -1,7 +1,7 @@
 #pragma once
 #include "GameEntity.h"
 
-struct block_data
+struct Block_Data
 {
 	float height;
 	float radius;
@@ -15,7 +15,7 @@ protected:
 	
 public:
 
-	virtual void draw() = 0;
-	void registerPhysics(/*world*/) override;
+	virtual void Draw() = 0;
+	void RegisterPhysics(/*world*/) override;
 };
 

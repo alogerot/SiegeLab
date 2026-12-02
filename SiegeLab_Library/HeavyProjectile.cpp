@@ -6,7 +6,7 @@ HeavyProjectile::HeavyProjectile()
 	configurePhysics();
 }
 
-HeavyProjectile::HeavyProjectile(base_transform_data _b_data, Vector3 _initial_velocity)
+HeavyProjectile::HeavyProjectile(BaseTransformData _b_data, Vector3 _initial_velocity)
 {
 	m_model = LoadModelFromMesh(GenMeshSphere(0.36, 10, 10));
 	cyclone::Vector3 pos{ _b_data.position.x, _b_data.position.y, _b_data.position.z };
@@ -17,7 +17,7 @@ HeavyProjectile::HeavyProjectile(base_transform_data _b_data, Vector3 _initial_v
 	configurePhysics();
 }
 
-void HeavyProjectile::registerPhysics()
+void HeavyProjectile::RegisterPhysics()
 {
 
 }
@@ -29,7 +29,7 @@ void HeavyProjectile::configurePhysics()
 	m_body.setDamping(0.99, 0.99);
 }
 
-void HeavyProjectile::update(float dt)
+void HeavyProjectile::Update(float _dt)
 {
 	m_body.setAwake();
 	if (m_body.getPosition().y > 0.36)
@@ -41,10 +41,10 @@ void HeavyProjectile::update(float dt)
 		m_body.setVelocity(vel);
 	}
 
-	m_body.integrate(dt);
+	m_body.integrate(_dt);
 }
 
-void HeavyProjectile::draw()
+void HeavyProjectile::Draw()
 {
 	Vector3 pos{ m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z };
 	DrawModelEx(m_model, pos, Vector3{ 0.5f, 1.0f, 0.0f },

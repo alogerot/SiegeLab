@@ -3,7 +3,7 @@
 
 
 
-void Canon::draw()
+void Canon::Draw()
 {
 	m_cube_model.transform = MatrixRotateY(DEG2RAD * m_launcher->GetYaw());
 	DrawModel(m_cube_model, m_position, 1.0f, BLACK);
@@ -19,9 +19,9 @@ void Canon::draw()
 	DrawModel(m_tube_model, Vector3{ 0, 0, 0 }, 1.0f, GRAY);
 }
 
-void Canon::setLauncher(Launcher* l)
+void Canon::SetLauncher(Launcher* _l)
 {
-	m_launcher = l;
+	m_launcher = _l;
 }
 
 
@@ -29,7 +29,7 @@ Canon::Canon()
 {
 }
 
-Canon::Canon(base_transform_data _b_data, Launcher* _launcher)
+Canon::Canon(BaseTransformData _b_data, Launcher* _launcher)
 {
 	m_launcher = _launcher;
 	m_cube_model = LoadModelFromMesh(GenMeshCube(0.5, 0.5, 0.5));
@@ -38,7 +38,7 @@ Canon::Canon(base_transform_data _b_data, Launcher* _launcher)
 
 }
 
-Vector3 Canon::getPosition()
+Vector3 Canon::GetPosition()
 {
 	return m_position;
 }

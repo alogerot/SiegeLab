@@ -71,9 +71,9 @@ private:
 public:
 	OrbitCamera();
 	OrbitCamera(placement _init_data);
-	void update(InputManager* input, float dt, Camera3D& camera) override;
-	void reset() override;
-	const Camera getCamera() override;
+	void Update(InputManager* input, float dt, Camera3D& camera) override;
+	void Reset() override;
+	const Camera GetCamera() override;
 	placement& getData();
 	void set_data(placement _data);
 	float GetRadius();

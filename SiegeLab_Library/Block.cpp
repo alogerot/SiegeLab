@@ -1,8 +1,5 @@
 #include "Block.h"
 
-
-
-void Block::registerPhysics()
+void Block::RegisterPhysics()
 {
-
 }

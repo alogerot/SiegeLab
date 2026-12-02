@@ -12,8 +12,8 @@ protected:
 
 public:
 
-	virtual void update(InputManager* _input, float _dt, Camera3D& _camera) = 0;
-	virtual const Camera getCamera() = 0;
-	virtual void reset() = 0;
+	virtual void Update(InputManager* _input, float _dt, Camera3D& _camera) = 0;
+	virtual const Camera GetCamera() = 0;
+	virtual void Reset() = 0;
 };
 

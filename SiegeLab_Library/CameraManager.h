@@ -8,15 +8,15 @@ class CameraManager
 private:
 
 	ICameraController* m_camera_controller;
-
+	InputManager* m_input = nullptr;
 
 public:
 
-	void update(float _dt, Camera3D& _camera);
+	void Update(float _dt, Camera3D& _camera);
 	CameraManager(int = 0, InputManager* _input = nullptr);
-	void setActive();
-	const Camera getCamera();
-
-	InputManager* input = nullptr;
+	void SetActive();
+	const Camera GetCamera();
+	InputManager* GetInput();
+	
 };
 

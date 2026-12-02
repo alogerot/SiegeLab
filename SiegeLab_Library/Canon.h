@@ -14,10 +14,10 @@ private:
 public:
 
 
-	void draw();
-	void setLauncher(Launcher* l);
+	void Draw();
+	void SetLauncher(Launcher* _l);
 	Canon();
-	Canon(base_transform_data, Launcher* _launcher);
-	Vector3 getPosition();
+	Canon(BaseTransformData, Launcher* _launcher);
+	Vector3 GetPosition();
 };
 

@@ -13,7 +13,7 @@ placement& OrbitCamera::getData()
 }
 
 
-void OrbitCamera::update(InputManager* input, float dt, Camera3D& camera)
+void OrbitCamera::Update(InputManager* input, float dt, Camera3D& camera)
 {
 	if (input)
 	{

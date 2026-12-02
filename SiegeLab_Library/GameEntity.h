@@ -5,13 +5,13 @@
 #include <string>
 #include <raylib.h>
 
-struct base_transform_data
+struct BaseTransformData
 {
 	Vector3 position;
 	Vector3 rotation;
 	Vector3 scale;
 
-	base_transform_data(
+	BaseTransformData(
 		Vector3 _pos = { 0.f,0.f,0.f }, 
 		Vector3 _rota = { 0.f,0.f,0.f }, 
 		Vector3 _scale = { 1.f,1.f,1.f })
@@ -36,16 +36,16 @@ public:
 
 	//Unit-Tests
 	int m_test_counter = 0;
-	virtual void draw() { m_test_counter++; };
+	virtual void Draw() { m_test_counter++; };
 
 
 
-	virtual const std::string getType() { return "GameEntity"; }
-	virtual void registerPhysics(/*world*/) {};
-	virtual void update(float dt) {};
-	base_transform_data getTransform();
-	Model getModel();
-	cyclone::RigidBody getRigidBody();
+	virtual const std::string GetType() { return "GameEntity"; }
+	virtual void RegisterPhysics(/*world*/) {};
+	virtual void Update(float dt) {};
+	BaseTransformData GetTransform() const;
+	Model GetModel() const;
+	cyclone::RigidBody GetRigidBody() const;
 
 	
 };

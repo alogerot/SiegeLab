@@ -19,7 +19,7 @@ public:
 
 	void Init(IGameState<ContextType>* _initialState, ContextType _context);
 	void Update(ContextType _context, float _dt);
-	IGameState<GameContext>* getState();
+	IGameState<GameContext>* GetState();
 };
 
 #include "GameStateMachine.inl"
