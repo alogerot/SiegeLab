@@ -65,7 +65,7 @@ private:
 public:
 	OrbitCamera();
 	OrbitCamera(Placement _init_data);
-	void Update(InputManager* input, float dt, Camera3D& camera) override;
+	void Update(InputManager* _input, float _dt, Camera3D& _camera) override;
 	void Reset() override;
 	Camera GetCamera() override;
 	Placement& GetData();

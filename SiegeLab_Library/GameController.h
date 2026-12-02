@@ -12,9 +12,9 @@ class GameController
 public:
 	explicit GameController(SceneObjects* _scene);
 
-	void                  ProcessInput();
-	void                  Restart();
-
+	void ProcessInput();
+	void Restart();
+	void InitRaylibWindow(float _screenWidth = 800, float _screenHeight = 450, int _targetFPS = 60);
 private:
 	using StateMachine = GameStateMachine<GameContext>;
 

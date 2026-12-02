@@ -9,7 +9,7 @@ public:
 	CameraManager(int _kind = 0, InputManager* _input = nullptr);
 
 	void Update(float _dt, Camera3D& _camera);
-	void SetActive();
+	void Restart();
 	Camera GetCamera() const;
 	InputManager* GetInput() const;
 

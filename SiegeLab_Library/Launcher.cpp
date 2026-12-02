@@ -18,6 +18,13 @@ void Launcher::RayVectorNormalize(Vector3& vector)
 		vector /= magnitude;
 }
 
+void Launcher::Restart()
+{
+	SetYaw(0);
+	SetPitch(54);
+	m_projectile_speed = std::clamp(15.f, m_projectile_speed_min, m_projectile_speed_max);
+}
+
 void Launcher::SetAzimuth(float _angle)
 {
 	float radians = _angle * PI / 180;
@@ -41,12 +48,13 @@ void Launcher::SetElevation(float _angle)
 
 Launcher::Launcher() :m_input(nullptr), m_projectile_speed(0)
 {
+
 }
 
 Launcher::Launcher(float _yaw, float _pitch, float _projectile_speed, InputManager* _input, ProjectileKind kind, SceneObjects* s) : m_shot_settings(kind),
 m_input(_input)
 {
-	
+	m_shoot_sound = LoadSound("Assets/Sounds/ShootSound.mp3");
 	SetYaw(_yaw);
 	SetPitch(_pitch);
 
@@ -130,8 +138,9 @@ void Launcher::Shoot(float dt)
 	{
 		return;
 	}
+	PlaySound(m_shoot_sound);
 	m_shoot_cd = 2;
-	Vector3 position = m_scene->GetCanon()->GetPosition();
+	Vector3 position = m_scene->GetCanon()->GetPosition() + Vector3{0.5, 0.5, 0};
 	Vector3 velocity =
 		m_shot_settings.direction * m_shot_settings.projectile_speed;
 	switch (m_shot_settings.projectile_kind)

@@ -34,7 +34,7 @@ public:
 	void destroy(EntityId _id);
 	void clear();
 	void draw();
-	void update(float dt); //temporaire
+	void update(float _dt);
 };
 
 

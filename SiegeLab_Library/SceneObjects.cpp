@@ -8,7 +8,7 @@ SceneObjects::SceneObjects()
 
 void SceneObjects::setupCanon(Launcher* _launcher)
 {
-    m_canon_model = new Canon({ { -4,2,0} }, _launcher);
+    m_canon_model = new Canon({ { -4,0.25,0} }, _launcher);
 }
 
 GameEntity* SceneObjects::get(EntityId _id)

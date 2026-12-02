@@ -19,10 +19,10 @@ void TrajectoryPredictory::calculTrajectory(float _dt)
 	switch (m_launcher->m_shot_settings.projectile_kind)
 	{
 	case ProjectileKind::Light:
-		m_fake_shoot = new StandardProjectile({ m_canon_pos }, vector);
+		m_fake_shoot = new StandardProjectile({ m_canon_pos + Vector3{0.5,0.5,0} }, vector);
 		break;
 	case ProjectileKind::Heavy:
-		m_fake_shoot = new HeavyProjectile({ m_canon_pos }, vector);
+		m_fake_shoot = new HeavyProjectile({ m_canon_pos + Vector3{0.5,0.5,0} }, vector);
 		break;
 	}
 
@@ -39,6 +39,8 @@ void TrajectoryPredictory::calculTrajectory(float _dt)
 		/*ajout des checks pour le stop prédi a faire*/
 	}
 }
+
+
 
 void TrajectoryPredictory::drawTrajectory()
 {

@@ -7,6 +7,7 @@
 
 GameController::GameController(SceneObjects* _scene)
 {
+    InitRaylibWindow();
     m_inputs = new InputManager();
     m_camera_manager = new CameraManager(0, m_inputs);
     m_camera = m_camera_manager->GetCamera();
@@ -17,14 +18,16 @@ GameController::GameController(SceneObjects* _scene)
         m_launcher, _scene->GetCanon()->GetPosition());
     m_level_builder = new LevelBuilder();
 
-    m_game_context = GameContext(
+    m_game_context = GameContext(this,
         m_inputs, m_launcher, m_predictory, m_camera_manager, &m_camera,
         m_level_builder, _scene);
     StartState* start_state = m_state_machine.CreateState<StartState>();
     PlayingState* playing_state = m_state_machine.CreateState<PlayingState>();
-    m_state_machine.CreateState<GameOverState>();
+    GameOverState* game_over_state = m_state_machine.CreateState<GameOverState>();
 
     start_state->AddTransition(Conditions::GoingPlayingState, playing_state);
+    playing_state->AddTransition(Conditions::GoingGameOverState, game_over_state);
+    game_over_state->AddTransition(Conditions::GoingRestartGame, playing_state);
     m_state_machine.Init(start_state, m_game_context);
 }
 
@@ -32,3 +35,22 @@ void GameController::ProcessInput()
 {
     m_state_machine.Update(m_game_context, GetFrameTime());
 }
+
+void GameController::Restart()
+{
+    m_game_context.m_scene_objects->flushRemovals();
+    m_level_builder->buildPillarCube(*m_game_context.m_scene_objects);
+    m_camera_manager->Restart();
+    m_launcher->Restart();
+
+}
+
+void GameController::InitRaylibWindow(float _screenWidth, float _screenHeight, int _targetFPS)
+{
+    InitWindow(_screenWidth, _screenHeight, "raylib [core] example - 3d camera mode");
+    InitAudioDevice();
+
+    SetTargetFPS(_targetFPS);               // Set our game to run at 60 frames-per-second
+}
+
+

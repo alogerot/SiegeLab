@@ -12,10 +12,10 @@ enum class ProjectileKind
 
 struct ShotSettings
 {
-	Vector3        origin = { 0.f, 0.f, 0.f };
-	float          projectile_speed = 0;
+	Vector3 origin = { 0.f, 0.f, 0.f };
+	float projectile_speed = 0;
 	ProjectileKind projectile_kind = ProjectileKind::Light;
-	Vector3        direction = { 1.f, 0.f, 0.f };
+	Vector3 direction = { 1.f, 0.f, 0.f };
 
 	ShotSettings() {};
 	ShotSettings(ProjectileKind _kind);
@@ -37,10 +37,12 @@ class Launcher
 {
 public:
 	Launcher();
-	Launcher(float _yaw, float _pitch, float _projectile_speed, InputManager* _input = nullptr, ProjectileKind _kind = ProjectileKind::Light, SceneObjects* _s = nullptr);
+	Launcher(float _yaw, float _pitch, float _projectile_speed,
+		InputManager* _input = nullptr, ProjectileKind _kind = ProjectileKind::Light,
+		SceneObjects* _s = nullptr);
 	ShotSettings m_shot_settings;
-	void RayVectorNormalize(Vector3& vector);
-
+	void RayVectorNormalize(Vector3& _vector);
+	void Restart();
 
 	void SetYaw(float _angle);
 	void ChangeYaw(float _angle);
@@ -56,11 +58,12 @@ public:
 
 	
 
-	void Update(float dt);
+	void Update(float _dt);
 
-	void Shoot(float dt);
+	void Shoot(float _dt);
 private:
 
+	Sound m_shoot_sound;
 	float m_shoot_cd;
 	SceneObjects* m_scene;
 	InputManager* m_input;

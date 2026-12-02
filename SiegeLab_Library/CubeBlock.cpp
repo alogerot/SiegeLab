@@ -15,10 +15,12 @@ CubeBlock::CubeBlock(BaseTransformData _b_data, float _size)
 void CubeBlock::Draw()
 {
     Vector3 pos{
-        m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z };
+        m_body.getPosition().x,
+        m_body.getPosition().y, 
+        m_body.getPosition().z };
     DrawModelEx(
-        m_model, pos, Vector3{ 0.5f, 1.0f, 0.0f }, 0, Vector3{ 1.0f, 1.0f, 1.0f },
-        BLUE);
+        m_model, pos, Vector3{ 0.5f, 1.0f, 0.0f }, 
+        0, Vector3{ 1.0f, 1.0f, 1.0f }, BLUE);
 }
 
 void CubeBlock::ConfigurePhysics()
