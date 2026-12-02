@@ -7,13 +7,13 @@ OrbitCamera::OrbitCamera(Placement _init_data)
 	m_data = _init_data;
 }
 
-Placement& OrbitCamera::GetData()
+Placement OrbitCamera::GetData()
 {
 	return m_data;
 }
 
 
-void OrbitCamera::Update(InputManager* input, float dt, Camera3D& camera)
+void OrbitCamera::Update(InputManager* input, float dt, Camera3D& _camera)
 {
 	if (input)
 	{
@@ -38,7 +38,7 @@ void OrbitCamera::Update(InputManager* input, float dt, Camera3D& camera)
 					m_data.target.z + m_data.radius * cos(yaw) * cos(pitch)};
 	m_data.position = newPos;
 	
-	camera = GetCamera();
+	_camera = GetCamera();
 }
 
 void OrbitCamera::SetData(Placement _data)

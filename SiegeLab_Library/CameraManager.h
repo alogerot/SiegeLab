@@ -12,7 +12,7 @@ public:
 	void Restart();
 	Camera GetCamera() const;
 	InputManager* GetInput() const;
-
+	void ChangeCamera(CameraMode mod);
 private:
 	ICameraController* m_camera_controller = nullptr;
 	InputManager* m_input = nullptr;

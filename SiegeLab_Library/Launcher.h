@@ -63,6 +63,8 @@ public:
 	void Shoot(float _dt);
 private:
 
+
+	void UpdateTransformShoot(float _dt);
 	Sound m_shoot_sound;
 	float m_shoot_cd;
 	SceneObjects* m_scene;
@@ -71,7 +73,6 @@ private:
 	float m_pitch = 0, m_pitch_min = 5, m_pitch_max = 55;
 	float m_rotation_speed = 10;
 	float m_projectile_speed, m_projectile_speed_min = 8, m_projectile_speed_max = 22;
-
 	 
 };
 

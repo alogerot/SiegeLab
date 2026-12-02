@@ -9,7 +9,7 @@ GameController::GameController(SceneObjects* _scene)
 {
     InitRaylibWindow();
     m_inputs = new InputManager();
-    m_camera_manager = new CameraManager(0, m_inputs);
+    m_camera_manager = new CameraManager(1, m_inputs);
     m_camera = m_camera_manager->GetCamera();
 
     m_launcher = new Launcher(
@@ -33,6 +33,10 @@ GameController::GameController(SceneObjects* _scene)
 
 void GameController::ProcessInput()
 {
+    if (m_inputs->m_keys_down[KEY_THREE])
+        m_camera_manager->ChangeCamera(CAMERA_ORBITAL);
+    if (m_inputs->m_keys_down[KEY_FOUR])
+        m_camera_manager->ChangeCamera(CAMERA_FREE);
     m_state_machine.Update(m_game_context, GetFrameTime());
 }
 

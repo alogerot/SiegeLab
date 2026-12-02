@@ -111,18 +111,7 @@ void Launcher::Update(float dt)
 {
 	if (m_input == nullptr)
 		return;
-	if (m_input->m_keys_down[KEY_Q])
-		ChangeYaw(m_rotation_speed * dt);
-	if (m_input->m_keys_down[KEY_D])
-		ChangeYaw(-m_rotation_speed * dt);
-	if (m_input->m_keys_down[KEY_S])
-		ChangePitch(-m_rotation_speed * dt);
-	if (m_input->m_keys_down[KEY_Z])
-		ChangePitch(m_rotation_speed * dt);
-	if (m_input->m_keys_down[KEY_A])
-		m_shot_settings.projectile_speed -= 4 * dt;
-	if (m_input->m_keys_down[KEY_E])
-		m_shot_settings.projectile_speed += 4 * dt;
+	UpdateTransformShoot(dt);
 	if (m_input->m_keys_down[KEY_ONE])
 		m_shot_settings.projectile_kind = ProjectileKind::Light;
 	if (m_input->m_keys_down[KEY_TWO])
@@ -130,6 +119,31 @@ void Launcher::Update(float dt)
 	if (m_input->m_keys_down[KEY_SPACE])
 		Shoot(dt);
 	m_shoot_cd -= dt;
+}
+
+void Launcher::UpdateTransformShoot(float _dt)
+{
+	if (m_input->m_keys_down[KEY_Q])
+		ChangeYaw(m_rotation_speed * _dt);
+	if (m_input->m_keys_down[KEY_D])
+		ChangeYaw(-m_rotation_speed * _dt);
+	if (m_input->m_keys_down[KEY_S])
+		ChangePitch(-m_rotation_speed * _dt);
+	if (m_input->m_keys_down[KEY_Z])
+		ChangePitch(m_rotation_speed * _dt);
+	if (m_input->m_keys_down[KEY_A])
+	{
+		float new_speed = std::clamp(m_shot_settings.projectile_speed -= 4 * _dt,
+			m_projectile_speed_min, m_projectile_speed_max);
+		m_shot_settings.projectile_speed = new_speed;
+
+	}
+	if (m_input->m_keys_down[KEY_E])
+	{
+		float new_speed = std::clamp(m_shot_settings.projectile_speed += 4 * _dt,
+			m_projectile_speed_min, m_projectile_speed_max);
+		m_shot_settings.projectile_speed = new_speed;
+	}
 }
 
 void Launcher::Shoot(float dt)
