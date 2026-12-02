@@ -9,6 +9,8 @@ DestructionBlock::DestructionBlock(base_transform_data _b_data, block_data _data
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
 	m_body.setDamping(1,1);
+
+	
 	configurePhysics();
 }
 

@@ -2,6 +2,7 @@
 #include <cyclone/body.h>
 #include <cyclone/collide_fine.h>
 #include <vector>
+#include <array>
 #include "ObjectPool.h"
 #include "CollisionEventGenerator.h"
 #include "CollisionEventDispatcher.h"
@@ -27,10 +28,11 @@ struct ContactSnapshot
 	cyclone::Vector3 normal = cyclone::Vector3();
 	cyclone::real closingSpeed = 0.0;
 };
+
+static const unsigned kMaxContacts = 100;
 class PhysicsWorld
 {
 private:
-	int max_contact = 0;
 	std::vector<ContactSnapshot>snapshots;
 	std::vector<PhysicsRegistration> registrations;
 	std::vector<cyclone::CollisionPlane> planes;
@@ -47,7 +49,7 @@ private:
 	void Integrate(float dt);
 public:
 	~PhysicsWorld();
-	PhysicsWorld(int _max_contact = 100, int _iteration = 10, cyclone::real = 0.01, cyclone::real = 0.01);
+	PhysicsWorld(int _iteration = 10, cyclone::real = 0.01, cyclone::real = 0.01);
 	void RegisterSphere(EntityId _id,cyclone::RigidBody* _body,
 		cyclone::CollisionSphere* _sphere );
 	void RegisterBox(EntityId _id, cyclone::RigidBody* _body,
@@ -58,7 +60,9 @@ public:
 	void Step(float dt);
 	int GetRegistrationCount() { return registrations.size(); }
 
-	cyclone::Contact contact_array{};
+
+
+	std::array<cyclone::Contact, kMaxContacts> contact_array{};
 	cyclone::CollisionData data;
 	cyclone::ContactResolver contactResolver;
 	CollisionEventGenerator* event_generator;

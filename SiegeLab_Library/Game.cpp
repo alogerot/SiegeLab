@@ -23,11 +23,13 @@ void Game::Run()
     // Define the camera to look into our 3d world
     Camera3D camera = camManager.getCamera();
 
-
+    PhysicsWorld world;
 	SceneObjects sceneObjects;
+    sceneObjects.SetPhysicWorld(&world);    //zaworldo
+    DamageSysteme damageSysteme(&sceneObjects);
     LevelBuilder level;
     //level.buildPillarCube(sceneObjects);
-    level.BuildDestructionCage(sceneObjects);
+    level.BuildDestructionCage(sceneObjects, damageSysteme);
     
 
 
@@ -37,11 +39,13 @@ void Game::Run()
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
     {
-        input.Update();
+        float dt = GetFrameTime() * 0.001;
         // Update
         //----------------------------------------------------------------------------------
         // TODO: Update your variables here
         //----------------------------------------------------------------------------------
+        input.Update();
+        world.Step(dt);
 
         // Draw
         //----------------------------------------------------------------------------------

@@ -5,9 +5,10 @@
 class DamageSysteme : public ICollisionListener
 {
 private:
-	DestructionBlock* block;
+	std::vector<DestructionBlock*>blocks;
 public:
-	DamageSysteme(DestructionBlock* _block);
+	DamageSysteme(SceneObjects* _scene_objects);
+	void AddBlock(DestructionBlock* block);
 	void OnCollision(CollisionEvent event)override;
 	SceneObjects* scene;
 };

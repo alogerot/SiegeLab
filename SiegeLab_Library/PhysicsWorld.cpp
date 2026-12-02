@@ -71,6 +71,7 @@ void PhysicsWorld::CheckPlaneCollision(PhysicsRegistration& _registery,
 	cyclone::CollisionData& _data)
 {
 	int result = 0;
+	
 	if (_registery.kind == ShapeKind::BOX)
 		result = _detector.boxAndHalfSpace(*static_cast<cyclone::CollisionBox*>(_registery.colliderPtr), _plane, &_data);
 	else if (_registery.kind == ShapeKind::SPHERE)
@@ -95,11 +96,10 @@ PhysicsWorld::~PhysicsWorld()
 	delete event_dispatcher;
 }
 
-PhysicsWorld::PhysicsWorld(int _max_contact, int _iteration, cyclone::real posTolerance, cyclone::real velTolerance):contactResolver(_iteration, velTolerance, posTolerance)
+PhysicsWorld::PhysicsWorld(int _iteration, cyclone::real posTolerance, cyclone::real velTolerance):contactResolver(_iteration, velTolerance, posTolerance)
 {
-	max_contact = _max_contact;
-	data.contactArray = &contact_array;
-	data.reset(_max_contact);
+	data.contactArray = contact_array.data();
+	data.reset(kMaxContacts);
 	data.friction = 0.8;
 	data.restitution = 0.5;
 	data.tolerance = 1e-4;
@@ -160,7 +160,10 @@ void PhysicsWorld::AfterCollision()
 void PhysicsWorld::Reset()
 {
 	snapshots.clear();
-	data.reset(max_contact);
+#ifndef TEST_CONTACT
+	data.reset(kMaxContacts);
+#endif // TEST_CONTACT
+
 	event_generator->Reset();
 }
 

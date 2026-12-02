@@ -7,7 +7,7 @@ class SceneObjects
 {
 private:
 	ObjectPool<GameEntity, 10> m_obj_pool;
-	PhysicsWorld* world;
+	PhysicsWorld* world = nullptr;
 
 public:
 

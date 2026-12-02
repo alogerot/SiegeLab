@@ -38,6 +38,7 @@ public:
 	virtual void Update(float dt) {};
 	virtual void Destroy() {};
 	virtual void registerPhysics(PhysicsWorld* world) = 0;
+	EntityId GetId() { return id; }
 	void SetId(EntityId _id);
 };
 

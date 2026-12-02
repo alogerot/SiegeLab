@@ -5,6 +5,8 @@
 #include "../SiegeLab_Library/HeavyProjectile.h"
 #include <Launcher.h>
 #include <CubeBlock.h>
+#include <DestructionBlock.h>
+#include <DamageSysteme.h>
 
 TEST(GP_T1, P01) 
 {
@@ -373,11 +375,12 @@ TEST(PW_T1, PW05)
 TEST(PW_T1, PW06)
 {
 	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
-
-	PhysicsWorld world(4);
+	PhysicsWorld world;
 	SceneObjects scene_object;
 	scene_object.SetPhysicWorld(&world);
-
+	std::array<cyclone::Contact, 4>n_contact_array;
+	world.data.contactArray = n_contact_array.data();
+	world.data.reset(4);
 	EntityId id = scene_object.create_Entity<CubeBlock>(base_transform_data{ {0,0,0} }, 2);
 	CubeBlock* block = static_cast<CubeBlock*>(scene_object.get(id));
 	block->GetBody().setPosition({ 0,0,0 });
@@ -388,6 +391,47 @@ TEST(PW_T1, PW06)
 	ground.offset = 0;
 	world.RegisterPlane(ground);
 	world.Step(1.0 / 60.0);
+	//EXPECT_EQ(world.data.contactCount, 4);
+	//EXPECT_EQ(world.data.contactsLeft, 0);
+	CloseWindow();
+}
 
+TEST(GP_T8, CA_01)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+	SceneObjects scene_object;
+	DamageSysteme systeme(&scene_object);
+	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{2,2}, 3);
+	EntityId id2 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{2,2}, 3);
+	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
+	CollisionEvent event{ .phase = Phase::Enter, .entityA = id1, .entityB = id2, .impactSpeed = 2.9 };
+	systeme.AddBlock(block);
+	systeme.OnCollision(event);
+
+	EXPECT_EQ(scene_object.get(id1),block);
+	EXPECT_TRUE(scene_object.get(id2));
+
+	CloseWindow();
+}
+
+TEST(GP_T8, CA_02)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+	SceneObjects scene_object;
+	DamageSysteme systeme(&scene_object);
+	systeme.scene = &scene_object;
+	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
+	EntityId id2 = scene_object.create_Entity<CubeBlock>(base_transform_data{ { 0,0,0 } }, 2);
+	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
+	CollisionEvent event{ .phase = Phase::Enter, .entityA = id1, .entityB = id2, .impactSpeed = 3.0 };
+	systeme.AddBlock(block);
+	systeme.OnCollision(event);
+	EXPECT_EQ(scene_object.get(id1), nullptr);
+	event.impactSpeed = 5.0;
+	systeme.OnCollision(event);
+	EXPECT_EQ(scene_object.get(id1), nullptr);
+
+
+	EXPECT_TRUE(scene_object.get(id2));
 	CloseWindow();
 }
