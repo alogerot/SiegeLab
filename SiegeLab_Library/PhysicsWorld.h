@@ -46,7 +46,6 @@ private:
 	void CheckPlaneCollision(PhysicsRegistration& _registery,
 		cyclone::CollisionPlane& _plane, cyclone::CollisionDetector& _detector,
 		cyclone::CollisionData& _data);
-	void AfterCollision();
 	void Reset();
 	void Integrate(float dt);
 public:

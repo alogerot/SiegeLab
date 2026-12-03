@@ -45,6 +45,7 @@ void SceneObjects::Start()
 void SceneObjects::Update(float dt)
 {
     m_obj_pool.Update(dt);
+    world->Step(dt);
 }
 
 void SceneObjects::drawAll()

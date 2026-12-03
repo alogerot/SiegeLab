@@ -161,12 +161,14 @@ void Launcher::Shoot(float dt)
 	{
 	case ProjectileKind::Light:
 	{
-		m_scene->CreateEntity<StandardProjectile>(position, velocity);
+		EntityId id = m_scene->CreateEntity<StandardProjectile>(position, velocity);
+		m_scene->get(id)->RegisterPhysics(m_scene->GetPhysicWorld());
 		break;
 	}
 	case ProjectileKind::Heavy:
 	{
-		m_scene->CreateEntity<HeavyProjectile>(position, velocity);
+		EntityId id = m_scene->CreateEntity<HeavyProjectile>(position, velocity);
+		m_scene->get(id)->RegisterPhysics(m_scene->GetPhysicWorld());
 		break;
 	}
 	}

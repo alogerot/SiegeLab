@@ -107,8 +107,8 @@ PhysicsWorld::PhysicsWorld(int _iteration, cyclone::real posTolerance, cyclone::
 {
 	data.contactArray = contact_array.data();
 	data.reset(kMaxContacts);
-	data.friction = 0.8;
-	data.restitution = 0.5;
+	data.friction = 0.5f;
+	data.restitution = 0.3f;
 	data.tolerance = 1e-4;
 	event_generator = new CollisionEventGenerator();
 	event_dispatcher = new CollisionEventDispatcher();
@@ -155,10 +155,7 @@ void PhysicsWorld::Step(float dt)
 
 
 
-void PhysicsWorld::AfterCollision()
-{
-	
-}
+
 
 void PhysicsWorld::Reset()
 {
@@ -169,7 +166,7 @@ void PhysicsWorld::Reset()
 
 void PhysicsWorld::Integrate(float dt)
 {
-	for (PhysicsRegistration registration : registrations)
+	for (PhysicsRegistration& registration : registrations)
 	{
 		registration.body->integrate(dt);
 		registration.colliderPtr->calculateInternals();

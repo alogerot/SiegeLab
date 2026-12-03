@@ -26,23 +26,14 @@ void HeavyProjectile::ConfigurePhysics()
     m_body.setMass(2);
     m_sphere.radius = 0.36;
     m_body.setDamping(0.99, 0.99);
+    m_sphere.body = &m_body;
 }
 
 void HeavyProjectile::Update(float dt)
 {
     m_body.setAwake();
-    if (m_body.getPosition().y > 0.36)
-    {
-        m_body.addForce(cyclone::Vector3::GRAVITY);
-    }
-    else
-    {
-        cyclone::Vector3 vel = m_body.getVelocity();
-        vel.y = 0;
-        m_body.setVelocity(vel);
-    }
-
-    m_body.integrate(dt);
+    m_body.addForce(cyclone::Vector3::GRAVITY);
+    
 }
 
 void HeavyProjectile::Draw()

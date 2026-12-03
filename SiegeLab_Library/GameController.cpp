@@ -49,6 +49,16 @@ void GameController::Restart()
 
 }
 
+void GameController::Destroy()
+{
+    //il ne faut pas oublier de delete tout les new qu'on fait !!!
+    delete m_inputs;
+    delete m_camera_manager;
+    delete m_launcher;
+    delete m_predictory;
+    delete m_level_builder;
+}
+
 void GameController::InitRaylibWindow(float _screenWidth, float _screenHeight, int _targetFPS)
 {
     InitWindow(_screenWidth, _screenHeight, "raylib [core] example - 3d camera mode");

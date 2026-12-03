@@ -14,7 +14,8 @@ private:
 public:
 
 	SceneObjects();
-  void SetPhysicWorld(PhysicsWorld* _world) { world = _world; };
+	void SetPhysicWorld(PhysicsWorld* _world) { world = _world; }
+	PhysicsWorld* GetPhysicWorld() { return world; }
 	template<typename Type, typename... Args>
 	EntityId CreateEntity(Args&& ... _args);
 	void setupCanon(Launcher* _launcher);

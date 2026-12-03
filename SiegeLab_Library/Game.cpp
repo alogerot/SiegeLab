@@ -9,6 +9,8 @@ void Game::Run()
     // Initialization
     //--------------------------------------------------------------------------------------
     SceneObjects sceneObjects;
+    PhysicsWorld world; //zaworldo
+    sceneObjects.SetPhysicWorld(&world);
     GameController gameController(&sceneObjects);
     
     //--------------------------------------------------------------------------------------
@@ -32,6 +34,7 @@ void Game::Run()
     }
     // De-Initialization
     //--------------------------------------------------------------------------------------
+    gameController.Destroy();
     CloseWindow();        // Close window and OpenGL context
     //--------------------------------------------------------------------------------------
 
