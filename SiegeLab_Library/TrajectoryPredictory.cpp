@@ -27,14 +27,25 @@ void TrajectoryPredictory::calculTrajectory(float _dt)
 	}
 
 	m_old_shoot_settings = m_launcher->m_shot_settings;
+	//recreation d'un physique world mais on devrait reuperer l'original pour check 
+	// les collision et enlever les balles qui on fait un contact avec un listener pour lui 
+	// comme damage systeme pour les destruction cage
+	PhysicsWorld world;
+	m_fake_shoot->RegisterPhysics(&world);
+	cyclone::CollisionPlane ground;
+	ground.direction = { 0,1,0 };
+	ground.offset = 0;
+	world.RegisterPlane(ground);
 	while(m_point_pos.size()<10)
 	{
 		if (timer <= 0)
 		{
 			m_point_pos.push_back(m_fake_shoot->GetTransform().position);
+		
 			timer = _dt * 10;
 		}
 		m_fake_shoot->Update(_dt);
+		world.Step(_dt);
 		timer -= _dt;
 		/*ajout des checks pour le stop prédi a faire*/
 	}
