@@ -2,27 +2,31 @@
 #include "ObjectPool.h"
 #include "GameEntity.h"
 #include "PhysicsWorld.h"
-
+class Launcher;
+class Canon;
 class SceneObjects
 {
 private:
-	ObjectPool<GameEntity, 10> m_obj_pool;
 	PhysicsWorld* world = nullptr;
+	ObjectPool<GameEntity, 100> m_obj_pool;
+	Canon* m_canon_model;
 
 public:
 
-	void SetPhysicWorld(PhysicsWorld* _world) { world = _world; };
+	SceneObjects();
+  void SetPhysicWorld(PhysicsWorld* _world) { world = _world; };
 	template<typename Type, typename... Args>
 	EntityId create_Entity(Args&& ... _args);
-
+	void setupCanon(Launcher* _launcher);
 	GameEntity* get(EntityId _id);
-
+	Canon* getCanon();
 	void requestRemove(EntityId _id);
 	void flushRemovals();
 
 	void Start();
 	void Update(float dt);
 	void drawAll();
+	void updateAll(float dt);
 };
 
 

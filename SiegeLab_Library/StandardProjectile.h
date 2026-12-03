@@ -9,8 +9,11 @@ private:
 
 
 public:
+	StandardProjectile();
 	StandardProjectile(base_transform_data);
+	StandardProjectile(base_transform_data, Vector3);
 	void Destroy()override;
+
 	const std::string getType() override;
 	void draw() override;
 	void Update(float dt)override;

@@ -3,13 +3,19 @@
 #include "../SiegeLab_Library/SceneObjects.h"
 #include "../SiegeLab_Library/StandardProjectile.h"
 #include "../SiegeLab_Library/HeavyProjectile.h"
+#include "../SiegeLab_Library/PillarBlock.h"
+#include "../SiegeLab_Library/CubeBlock.h"
 #include <Launcher.h>
 #include <CubeBlock.h>
 #include <DestructionBlock.h>
 #include <DamageSysteme.h>
 
+
+
+
 TEST(GP_T1, P01) 
 {
+	InitWindow(10, 10, "Test");
 	ObjectPool<int,3> pool;
 	pool.create<int>(10);
 	pool.create<int>(20);
@@ -102,6 +108,39 @@ TEST(GP_T2, GO01)
 	CloseWindow();
 }
 
+TEST(GP_T2, GO02)
+{
+	GameEntity entity;
+	entity.draw();
+	entity.draw();
+
+	EXPECT_EQ(entity.m_test_counter, 2);
+}
+
+TEST(GP_T2, GO03)
+{
+	StandardProjectile* standardPorj = new StandardProjectile();
+	HeavyProjectile* heavyPorj = new HeavyProjectile();
+
+	EXPECT_EQ(standardPorj->getRigidBody().getMass(), 1);
+	EXPECT_EQ(heavyPorj->getRigidBody().getMass(), 2);
+}
+
+TEST(GP_T2, GO04)
+{
+	//PillarBlock* pillarBlock = new PillarBlock();
+	//CubeBlock* cubeBlock = new CubeBlock();
+	//a faire
+}
+
+TEST(GP_T2, GO05)
+{
+	//a faire avec physics world
+}
+
+
+
+
 
 TEST(GP_T3, C01)
 {
@@ -132,6 +171,7 @@ TEST(GP_T3, C01)
 						delta.z * delta.z);
 	EXPECT_EQ(distance, 10);
 }
+
 TEST(GP_T3, C02)
 {
 	placement p({ 0.f, 10.f, 10.f }, { 0.f, 0.f, 0.f }, 10.f, 4.f, 25.f, 3.f, 1.5f, 10.f, 80.f);
@@ -224,7 +264,9 @@ TEST(GP_M2, L01)
 	Launcher launcher;
 	launcher.SetYaw(0);
 	launcher.SetPitch(30);
+	EXPECT_NEAR(launcher.shot_settings.direction.x, 0.8660, 1e-4);
 	EXPECT_NEAR(launcher.shot_settings.direction.z, 0.0, 1e-4);
+	EXPECT_NEAR(launcher.shot_settings.direction.y, 0.5, 1e-4);
 }
 
 TEST(GP_M2, L02)
@@ -251,13 +293,41 @@ TEST(GP_M2, L03)
 }
 TEST(GP_M2, L04)
 {
-	Launcher launcher(20, 30, 8);
+	Launcher launcher(0, 30, 8);
+	OrbitCamera camera({ {0.f, 10.f, 10.f}, {0.f, 0.f, 0.f}, 10.f, 3.f, 1.5f });
+
+	Vector3 dir = launcher.shot_settings.direction;
+	EXPECT_NEAR(dir.x, 0.8660, 1e-4);
+	EXPECT_NEAR(dir.z, 0.0, 1e-4);
+	EXPECT_NEAR(dir.y, 0.5, 1e-4);
+	EXPECT_EQ(camera.getData().yaw, 0);
+
+	camera.getData().setYaw(120);
+
+	EXPECT_NEAR(dir.x, 0.8660, 1e-4);
+	EXPECT_NEAR(dir.z, 0.0, 1e-4);
+	EXPECT_NEAR(dir.y, 0.5, 1e-4);
+	EXPECT_EQ(camera.getData().yaw, 120);
+
 }
 
 TEST(GP_M2, L05)
 {
 	InputManager input;
 	Launcher launcher(20, 30, 8, &input, ProjectileKind::Light);
+
+	EXPECT_EQ(launcher.shot_settings.projectile_kind, ProjectileKind::Light);
+
+	input.keys_down[KEY_TWO] = true;
+	launcher.Update(1 / 60);
+	EXPECT_EQ(launcher.shot_settings.projectile_kind, ProjectileKind::Heavy);
+
+	input.keys_down[KEY_TWO] = false;
+	input.keys_down[KEY_ONE] = true;
+	launcher.Update(1 / 60);
+	EXPECT_EQ(launcher.shot_settings.projectile_kind, ProjectileKind::Light);
+
+
 }
 
 TEST(PW_T1, PW01)
@@ -521,4 +591,30 @@ TEST(GP_T8, CA_06)
 TEST(PW_T2, EV_01)
 {
 
+}
+
+TEST(GP_T5, PR01)
+{
+
+	InputManager input;
+	SceneObjects scene;
+	Launcher launcher(20, 30, 8, &input, ProjectileKind::Light, &scene);
+	input.keys_down[KEY_SPACE] = true;
+	launcher.Update(1 / 60);
+	EXPECT_EQ(scene.get({ 0,0 })->getType(), "StandardProjectile");
+	EXPECT_EQ(scene.get({ 1,0 }), nullptr);
+}
+
+TEST(GP_T5, PR02)
+{
+	InputManager input;
+	SceneObjects scene;
+	Launcher launcher(0, 30, 20, &input, ProjectileKind::Light, &scene);
+	input.keys_down[KEY_SPACE] = true;
+	launcher.Update(1 / 60);
+	cyclone::Vector3 shootTest = scene.get({ 0,0 })->getRigidBody().getVelocity();
+
+	EXPECT_NEAR(shootTest.x, 17.3205, 1e-3);
+	EXPECT_NEAR(shootTest.y, 10, 1e-3);
+	EXPECT_NEAR(shootTest.z, 0, 1e-3);
 }

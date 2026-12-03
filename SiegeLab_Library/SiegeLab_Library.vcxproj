@@ -157,14 +157,21 @@
     <ClInclude Include="CameraManager.h" />
     <ClInclude Include="CollisionEventDispatcher.h" />
     <ClInclude Include="CollisionEventGenerator.h" />
+    <ClInclude Include="Canon.h" />
+    <ClInclude Include="Conditions.h" />
     <ClInclude Include="CubeBlock.h" />
     <ClInclude Include="DamageSysteme.h" />
     <ClInclude Include="DestructionBlock.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="GameContext.h" />
+    <ClInclude Include="GameController.h" />
+    <ClInclude Include="GameOverState.h" />
+    <ClInclude Include="GameStateMachine.h" />
     <ClInclude Include="ICameraController.h" />
     <ClInclude Include="GameEntity.h" />
     <ClInclude Include="HeavyProjectile.h" />
+    <ClInclude Include="IGameState.h" />
     <ClInclude Include="LevelBuilder.h" />
     <ClInclude Include="ObjectPool.h" />
     <ClInclude Include="OrbitCamera.h" />
@@ -173,22 +180,32 @@
     <ClInclude Include="pch.h" />
     <ClInclude Include="PhysicsWorld.h" />
     <ClInclude Include="PillarBlock.h" />
+    <ClInclude Include="PlayingState.h" />
     <ClInclude Include="Projectile.h" />
     <ClInclude Include="SceneObjects.h" />
     <ClInclude Include="StandardProjectile.h" />
+    <ClInclude Include="StartState.h" />
+    <ClInclude Include="TrajectoryPredictory.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Block.cpp" />
     <ClCompile Include="CameraManager.cpp" />
     <ClCompile Include="CollisionEventDispatcher.cpp" />
     <ClCompile Include="CollisionEventGenerator.cpp" />
+    <ClCompile Include="Canon.cpp" />
+    <ClCompile Include="Conditions.cpp" />
     <ClCompile Include="CubeBlock.cpp" />
     <ClCompile Include="DamageSysteme.cpp" />
     <ClCompile Include="DestructionBlock.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameContext.cpp" />
+    <ClCompile Include="GameController.cpp" />
+    <ClCompile Include="GameOverState.cpp" />
+    <ClCompile Include="GameStateMachine.cpp" />
     <ClCompile Include="ICameraController.cpp" />
     <ClCompile Include="GameEntity.cpp" />
     <ClCompile Include="HeavyProjectile.cpp" />
+    <ClCompile Include="IGameState.cpp" />
     <ClCompile Include="LevelBuilder.cpp" />
     <ClCompile Include="ObjectPool.cpp" />
     <ClCompile Include="OrbitCamera.cpp" />
@@ -202,9 +219,12 @@
     </ClCompile>
     <ClCompile Include="PhysicsWorld.cpp" />
     <ClCompile Include="PillarBlock.cpp" />
+    <ClCompile Include="PlayingState.cpp" />
     <ClCompile Include="Projectile.cpp" />
     <ClCompile Include="SceneObjects.cpp" />
     <ClCompile Include="StandardProjectile.cpp" />
+    <ClCompile Include="StartState.cpp" />
+    <ClCompile Include="TrajectoryPredictory.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">
@@ -212,6 +232,8 @@
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="GameStateMachine.inl" />
+    <None Include="IGameState.inl" />
     <None Include="ObjectPool.inl" />
     <None Include="packages.config" />
   </ItemGroup>

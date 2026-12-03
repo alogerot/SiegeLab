@@ -33,6 +33,13 @@ protected:
 	Model m_model;
 	EntityId id;
 public:
+
+	//Unit-Tests
+	int m_test_counter = 0;
+	virtual void draw() { m_test_counter++; };
+
+
+
 	virtual const std::string getType() { return "GameEntity"; }
 	virtual void draw() = 0;
 	virtual void Update(float dt) {};
@@ -40,5 +47,8 @@ public:
 	virtual void registerPhysics(PhysicsWorld* world) = 0;
 	EntityId GetId() { return id; }
 	void SetId(EntityId _id);
+  base_transform_data getTransform();
+	Model getModel();
+	cyclone::RigidBody getRigidBody();
 };
 

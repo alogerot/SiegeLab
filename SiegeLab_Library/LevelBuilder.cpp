@@ -3,6 +3,7 @@
 #include "CubeBlock.h"
 #include "DestructionBlock.h"
 #include "StandardProjectile.h"
+#include "SceneObjects.h"
 
 void LevelBuilder::buildPillarCube(SceneObjects& _s)
 {

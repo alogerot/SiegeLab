@@ -1,6 +1,9 @@
 #pragma once
 #include "GameEntity.h"
 
+
+
+
 class Projectile : public GameEntity
 {
 protected:
@@ -13,5 +16,6 @@ public:
 	virtual void draw() = 0;
 	void registerPhysics(PhysicsWorld* world) override;
 	void fire(/*settings*/) {};
+	cyclone::CollisionSphere getSphere();
 };
 

@@ -3,12 +3,14 @@
 
 #include "Game.h"
 #include "CameraManager.h"
-#include "SceneObjects.h"
 #include "PillarBlock.h"
 #include "StandardProjectile.h"
 #include "LevelBuilder.h"
-
+#include "Launcher.h"
+#include "TrajectoryPredictory.h"
 #include <raylib.h>
+#include "Canon.h"
+#include "GameController.h"
 
 void Game::Run()
 {
@@ -57,21 +59,9 @@ void Game::Run()
 
         ClearBackground(RAYWHITE);
 
-        camManager.update(GetFrameTime(), camera);
-        BeginMode3D(camera);
-
-        sceneObjects.drawAll();
-
-        DrawGrid(10, 1.0f);
-
-        EndMode3D();
-
-        DrawText("Welcome to the third dimension!", 10, 40, 20, DARKGRAY);
-
-        DrawFPS(10, 10);
+        gameController.processInput();
 
         EndDrawing();
-        //----------------------------------------------------------------------------------
     }
 
     // De-Initialization
