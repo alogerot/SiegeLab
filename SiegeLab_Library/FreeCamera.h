@@ -18,7 +18,7 @@ public:
 	FreeCamera(Placement _init_data);
 	void Update(InputManager* _input, float _dt, Camera3D& _camera) override;
 	void Reset() override;
-	Placement GetData() override;
+	Placement& GetData() override;
 	Camera GetCamera() override;
 };
 

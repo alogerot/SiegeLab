@@ -7,7 +7,7 @@ OrbitCamera::OrbitCamera(Placement _init_data)
 	m_data = _init_data;
 }
 
-Placement OrbitCamera::GetData()
+Placement& OrbitCamera::GetData()
 {
 	return m_data;
 }

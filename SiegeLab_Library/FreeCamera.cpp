@@ -70,7 +70,7 @@ void FreeCamera::Reset()
 {
 }
 
-Placement FreeCamera::GetData()
+Placement& FreeCamera::GetData()
 {
     return m_data;
 }
