@@ -4,11 +4,11 @@
 class CubeBlock : public Block
 {
 public:
-    CubeBlock(
-        BaseTransformData _b_data = Vector3{ 0.f, 0.f, 0.f }, float _size = 1);
-
-    void Draw() override;
-    void ConfigurePhysics();
+	CubeBlock(base_transform_data = Vector3{0,0,0}, float _size = 1);
+	void Draw() override;
+	void Destroy()override;
+	void Update(float dt)override {};
+	void ConfigurePhysics();
 };
 
 

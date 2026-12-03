@@ -4,6 +4,7 @@
 #include <cyclone/contacts.h>
 #include <string>
 #include <raylib.h>
+#include "PhysicsWorld.h"
 
 struct BaseTransformData
 {
@@ -30,8 +31,7 @@ protected:
 	cyclone::RigidBody m_body;
 
 	Model m_model;
-
-	
+	EntityId id;
 public:
 
 	//Unit-Tests
@@ -40,13 +40,15 @@ public:
 
 
 
-	virtual std::string GetType() { return "GameEntity"; }
-	virtual void RegisterPhysics(/*world*/) {};
+	virtual const std::string GetType() { return "GameEntity"; }
 	virtual void Update(float dt) {};
-	BaseTransformData GetTransform() const;
-	Model GetModel() const;
-	cyclone::RigidBody GetRigidBody() const;
+	virtual void Destroy() {};
+	virtual void RegisterPhysics(PhysicsWorld* world) {};
 
-	
+	EntityId GetId() { return id; }
+	void SetId(EntityId _id);
+  base_transform_data GetTransform();
+	Model GetModel();
+	cyclone::RigidBody GetRigidBody();
 };
 

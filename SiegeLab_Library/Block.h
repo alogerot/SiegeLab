@@ -1,5 +1,6 @@
 #pragma once
 #include "GameEntity.h"
+#include "PhysicsWorld.h"
 
 struct BlockData
 {
@@ -9,11 +10,14 @@ struct BlockData
 
 class Block : public GameEntity
 {
-public:
-	virtual void Draw() = 0;
-	void RegisterPhysics(/*world*/) override;
-
 protected:
 	cyclone::CollisionBox m_collision_box;
+  
+public:
+	void RegisterPhysics(PhysicsWorld* world) override;
+
+	//c'est juste pour le test unitaire
+	cyclone::RigidBody& GetBody() { return m_body; };
+};
 
 };

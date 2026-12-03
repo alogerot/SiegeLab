@@ -2,7 +2,7 @@
 
 StandardProjectile::StandardProjectile()
 {
-	configurePhysics();
+	ConfigurePhysics();
 }
 
 
@@ -14,7 +14,8 @@ StandardProjectile::StandardProjectile(BaseTransformData _b_data)
 	cyclone::Vector3 rota{ _b_data.rotation.x, _b_data.rotation.y, _b_data.rotation.z };
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
-	configurePhysics();
+
+	ConfigurePhysics();
 }
 
 StandardProjectile::StandardProjectile(BaseTransformData _b_data, Vector3 _initial_velocity)
@@ -25,13 +26,20 @@ StandardProjectile::StandardProjectile(BaseTransformData _b_data, Vector3 _initi
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
 	m_body.setVelocity(_initial_velocity.x, _initial_velocity.y, _initial_velocity.z);
-	configurePhysics();
+	m_body.setDamping(1,1);
+
+	ConfigurePhysics();
 }
 
-std::string StandardProjectile::GetType()
+const std::string StandardProjectile::GetType()
 {
 	return "StandardProjectile";
 }
+void StandardProjectile::Destroy()
+{
+	UnloadModel(m_model);
+}
+
 
 void StandardProjectile::Draw()
 {
@@ -40,28 +48,31 @@ void StandardProjectile::Draw()
 		0, Vector3{ 1.0f, 1.0f, 1.0f }, RED);
 }
 
-void StandardProjectile::configurePhysics()
-{
-	m_body.setMass(1);
-	m_sphere.radius = 0.28;
-	m_body.setDamping(0.99,0.99);
-}
-
 void StandardProjectile::Update(float dt)
 {
-	m_body.setAwake();
-	if (m_body.getPosition().y > 0.28)
-		m_body.addForce(cyclone::Vector3::GRAVITY);
-	else
-	{
-		cyclone::Vector3 vel = m_body.getVelocity();
-		vel.y = 0;
-		m_body.setVelocity(vel);
-	}
-
-	m_body.integrate(dt);
+	//m_body.addForce({ 0,-9.81,0 });
+  m_body.setAwake();
+	m_body.addForce(cyclone::Vector3::GRAVITY);
 }
 
+void StandardProjectile::ConfigurePhysics()
+{
+	m_body.setMass(1);
+	m_body.setDamping(0.99,0.99);
+	m_sphere.radius = 0.28;
+	m_sphere.body = &m_body;
+
+}
+
+cyclone::RigidBody& StandardProjectile::GetBody()
+{
+	return m_body;
+}
+
+cyclone::CollisionSphere& StandardProjectile::GetSphere()
+{
+	return m_sphere;
+}
 
 
 

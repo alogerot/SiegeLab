@@ -15,6 +15,16 @@ void Game::Run()
     // Main game loop
     while (!WindowShouldClose())    // Detect window close button or ESC key
     {
+        float dt = 1.0 / 60.0;
+        // Update
+        //----------------------------------------------------------------------------------
+        
+//         input.Update();
+//         sceneObjects.Update(dt);
+//         world.Step(dt);
+
+        // Draw
+        //----------------------------------------------------------------------------------
         BeginDrawing();
         ClearBackground(RAYWHITE);
         gameController.ProcessInput();

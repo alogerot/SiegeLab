@@ -18,7 +18,7 @@ void PlayingState::Execute(GameContext _context, float _dt)
 	_context.m_launcher->Update(_dt);
 	_context.m_trajectory->calculTrajectory(_dt);
 	_context.m_camera_manager->Update(_dt, *_context.m_camera);
-	_context.m_scene_objects->updateAll(_dt);
+	_context.m_scene_objects->Update(_dt);
 
 	//Draw
 	BeginMode3D(*_context.m_camera);
