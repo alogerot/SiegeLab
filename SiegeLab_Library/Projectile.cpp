@@ -1,5 +1,5 @@
 #include "Projectile.h"
-void Projectile::registerPhysics(PhysicsWorld* world)
+void Projectile::RegisterPhysics(PhysicsWorld* world)
 {
 	world->RegisterSphere(id, &m_body, &m_sphere);
 }

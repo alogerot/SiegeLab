@@ -34,7 +34,7 @@ void TrajectoryPredictory::calculTrajectory(float _dt)
 			m_point_pos.push_back(m_fake_shoot->getTransform().position);
 			timer = _dt * 10;
 		}
-		m_fake_shoot->update(_dt);
+		m_fake_shoot->Update(_dt);
 		timer -= _dt;
 		/*ajout des checks pour le stop prédi a faire*/
 	}

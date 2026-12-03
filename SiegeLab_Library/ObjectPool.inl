@@ -69,7 +69,7 @@ inline void ObjectPool<Type, max_size>::RegisterPhysics(PhysicsWorld* world)
 	for (int i = 0; i < max_size; i++)
 	{
 		if (m_obj_Pool[i].data != nullptr)
-			m_obj_Pool[i].data->registerPhysics(world);
+			m_obj_Pool[i].data->RegisterPhysics(world);
 	}
 }
 

@@ -53,7 +53,3 @@ void SceneObjects::drawAll()
     m_obj_pool.draw();
 }
 
-void SceneObjects::updateAll(float dt)
-{
-    m_obj_pool.update(dt);
-}

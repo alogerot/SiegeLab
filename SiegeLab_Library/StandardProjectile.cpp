@@ -5,6 +5,18 @@ StandardProjectile::StandardProjectile()
 	configurePhysics();
 }
 
+StandardProjectile::StandardProjectile(base_transform_data _b_data)
+{
+	m_model = LoadModelFromMesh(GenMeshSphere(0.28, 10, 10));
+	cyclone::Vector3 pos{ _b_data.position.x, _b_data.position.y, _b_data.position.z };
+	cyclone::Vector3 rota{ _b_data.rotation.x, _b_data.rotation.y, _b_data.rotation.z };
+	m_body.setPosition(pos);
+	m_body.setRotation(rota);
+	m_body.setDamping(1, 1);
+
+	configurePhysics();
+}
+
 
 
 StandardProjectile::StandardProjectile(base_transform_data _b_data, Vector3 _initial_velocity)
@@ -14,7 +26,7 @@ StandardProjectile::StandardProjectile(base_transform_data _b_data, Vector3 _ini
 	cyclone::Vector3 rota{ _b_data.rotation.x, _b_data.rotation.y, _b_data.rotation.z };
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
-  m_body.setVelocity(_initial_velocity.x, _initial_velocity.y, _initial_velocity.z);
+	m_body.setVelocity(_initial_velocity.x, _initial_velocity.y, _initial_velocity.z);
 	m_body.setDamping(1,1);
 
 	configurePhysics();

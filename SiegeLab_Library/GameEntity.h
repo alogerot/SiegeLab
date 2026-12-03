@@ -41,10 +41,10 @@ public:
 
 
 	virtual const std::string getType() { return "GameEntity"; }
-	virtual void draw() = 0;
 	virtual void Update(float dt) {};
 	virtual void Destroy() {};
-	virtual void registerPhysics(PhysicsWorld* world) = 0;
+	virtual void RegisterPhysics(PhysicsWorld* world) {};
+
 	EntityId GetId() { return id; }
 	void SetId(EntityId _id);
   base_transform_data getTransform();

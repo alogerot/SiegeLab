@@ -17,10 +17,6 @@ HeavyProjectile::HeavyProjectile(base_transform_data _b_data, Vector3 _initial_v
 	configurePhysics();
 }
 
-void HeavyProjectile::Update(float dt)
-{
-
-}
 
 void HeavyProjectile::configurePhysics()
 {
@@ -29,7 +25,7 @@ void HeavyProjectile::configurePhysics()
 	m_body.setDamping(0.99, 0.99);
 }
 
-void HeavyProjectile::update(float dt)
+void HeavyProjectile::Update(float dt)
 {
 	m_body.setAwake();
 	if (m_body.getPosition().y > 0.36)

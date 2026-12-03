@@ -13,8 +13,7 @@ protected:
 public:
 
 	virtual const std::string getType() { return "Projectile"; }
-	virtual void draw() = 0;
-	void registerPhysics(PhysicsWorld* world) override;
+	void RegisterPhysics(PhysicsWorld* world) override;
 	void fire(/*settings*/) {};
 	cyclone::CollisionSphere getSphere();
 };

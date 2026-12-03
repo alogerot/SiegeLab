@@ -35,7 +35,7 @@ void Game::Run()
     LevelBuilder level;
     //level.buildPillarCube(sceneObjects);
     level.BuildDestructionCage(sceneObjects, damageSysteme);
-    
+    GameController gameController(&sceneObjects);
 
     sceneObjects.Start();
     SetTargetFPS(60);               // Set our game to run at 60 frames-per-second

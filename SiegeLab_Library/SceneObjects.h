@@ -26,7 +26,6 @@ public:
 	void Start();
 	void Update(float dt);
 	void drawAll();
-	void updateAll(float dt);
 };
 
 
