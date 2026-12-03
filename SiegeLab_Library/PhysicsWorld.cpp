@@ -56,12 +56,18 @@ void PhysicsWorld::CheckCollisionObjects(PhysicsRegistration& registeryA, Physic
 	if(result != 0)
 	{
 		cyclone::Contact* contact = data.contactArray - 1;
+		cyclone::Vector3 delta;
+		if (contact->body[0] && contact->body[1])
+			delta = contact->body[0]->getVelocity() - contact->body[1]->getVelocity();
+		else
+			delta = {0,0,0};
 		snapshots.push_back(ContactSnapshot
-		{
-			.entityA = registeryA.id,
-			.entityB = registeryB.id,
-			.point = contact->contactPoint,
-			.normal = contact->contactNormal
+			{
+				.entityA = registeryA.id,
+				.entityB = registeryB.id,
+				.point = contact->contactPoint,
+				.normal = contact->contactNormal,
+				.closingSpeed = delta.magnitude()
 		});
 	}
 }

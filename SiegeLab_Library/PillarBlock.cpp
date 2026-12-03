@@ -10,6 +10,7 @@ PillarBlock::PillarBlock(base_transform_data _b_data,block_data _data)
 	m_collision_box.body = &m_body;
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
+	m_body.setDamping(1, 1);
 	configurePhysics();
 }
 
@@ -28,5 +29,6 @@ void PillarBlock::draw()
 void PillarBlock::configurePhysics()
 {
 	m_body.setMass(3);
+	m_body.setCanSleep(false);
 }
 
