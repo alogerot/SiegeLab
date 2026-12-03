@@ -33,9 +33,9 @@ void OrbitCamera::Update(InputManager* input, float dt, Camera3D& _camera)
 
 	float yaw = m_data.yaw * PI / 180;
 	float pitch = m_data.pitch * PI / 180;
-	Vector3 newPos = { m_data.target.x + m_data.radius * cos(pitch) * sin(yaw),
-					m_data.target.y + m_data.radius * sin(pitch),
-					m_data.target.z + m_data.radius * cos(yaw) * cos(pitch)};
+	Vector3 newPos = { m_data.target.x + m_data.radius * cosf(pitch) * sinf(yaw),
+					m_data.target.y + m_data.radius * sinf(pitch),
+					m_data.target.z + m_data.radius * cosf(yaw) * cosf(pitch)};
 	m_data.position = newPos;
 	
 	_camera = GetCamera();

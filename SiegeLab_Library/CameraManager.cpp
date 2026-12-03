@@ -14,7 +14,7 @@ CameraManager::CameraManager(int _kind, InputManager* _input)
     }
     else
     {
-        m_camera_controller = new FreeCamera(p,_input);
+        m_camera_controller = new FreeCamera();
     }
 }
 
@@ -45,7 +45,7 @@ void CameraManager::ChangeCamera(CameraMode _mod)
     {
     case CAMERA_FREE:
 
-        m_camera_controller = new FreeCamera(p, m_input);
+        m_camera_controller = new FreeCamera();
         break;
     case CAMERA_ORBITAL:
         p.target = { 0,0,0 };
