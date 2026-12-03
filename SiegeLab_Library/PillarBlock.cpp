@@ -12,7 +12,7 @@ PillarBlock::PillarBlock(BaseTransformData _b_data,BlockData _data)
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
 	m_body.setDamping(1, 1);
-	configurePhysics();
+	ConfigurePhysics();
 }
 
 void PillarBlock::Update(float dt)

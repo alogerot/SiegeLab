@@ -19,5 +19,3 @@ public:
 	//c'est juste pour le test unitaire
 	cyclone::RigidBody& GetBody() { return m_body; };
 };
-
-};

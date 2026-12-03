@@ -9,7 +9,7 @@ CubeBlock::CubeBlock(BaseTransformData _b_data, float _size)
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
 
-	configurePhysics();
+	ConfigurePhysics();
 }
 
 void CubeBlock::Draw()

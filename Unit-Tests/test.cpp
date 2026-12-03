@@ -339,7 +339,7 @@ TEST(PW_T1, PW01)
 	PhysicsWorld world;
 	SceneObjects scene_object;
 	EXPECT_EQ(world.GetRegistrationCount(), 0);
-	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	EntityId id = scene_object.CreateEntity<StandardProjectile>(BaseTransformData{ {0,0,0} });
 	scene_object.get(id)->RegisterPhysics(&world);
 	EXPECT_EQ(world.GetRegistrationCount(), 1);
 	world.UnregisterObject(id);
@@ -381,7 +381,7 @@ TEST(PW_T1, PW03)
 
 	PhysicsWorld world;
 	SceneObjects scene_object;
-	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	EntityId id = scene_object.CreateEntity<StandardProjectile>(BaseTransformData{ {0,0,0} });
 	StandardProjectile* sphere = static_cast<StandardProjectile*>(scene_object.get(id));
 	sphere->GetSphere().radius = 0.5;
 	sphere->GetBody().setPosition({ 0,0.45,0 });
@@ -401,7 +401,7 @@ TEST(PW_T1, PW04)
 
 	PhysicsWorld world;
 	SceneObjects scene_object;
-	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	EntityId id = scene_object.CreateEntity<StandardProjectile>(BaseTransformData{ {0,0,0} });
 	StandardProjectile* sphere = static_cast<StandardProjectile*>(scene_object.get(id));
 
 	sphere->GetBody().setPosition({ 0,10,0 });
@@ -422,7 +422,7 @@ TEST(PW_T1, PW05)
 	PhysicsWorld world;
 	SceneObjects scene_object;
 	scene_object.SetPhysicWorld(&world);
-	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
+	EntityId id = scene_object.CreateEntity<StandardProjectile>(BaseTransformData{ {0,0,0} });
 	StandardProjectile* sphere = static_cast<StandardProjectile*>(scene_object.get(id));
 
 	sphere->GetBody().setPosition({ 0,0,0 });
@@ -455,7 +455,7 @@ TEST(PW_T1, PW06)
 	std::array<cyclone::Contact, 4>n_contact_array;
 	world.data.contactArray = n_contact_array.data();
 	world.data.reset(4);
-	EntityId id = scene_object.create_Entity<CubeBlock>(base_transform_data{ {0,0,0} }, 2);
+	EntityId id = scene_object.CreateEntity<CubeBlock>(BaseTransformData{ {0,0,0} }, 2);
 	CubeBlock* block = static_cast<CubeBlock*>(scene_object.get(id));
 	block->GetBody().setPosition({ 0,0,0 });
 	block->GetBody().setCanSleep(false);
@@ -475,8 +475,8 @@ TEST(GP_T8, CA_01)
 	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
 	SceneObjects scene_object;
 	DamageSysteme systeme(&scene_object);
-	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{2,2}, 3);
-	EntityId id2 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{2,2}, 3);
+	EntityId id1 = scene_object.CreateEntity<DestructionBlock>(BaseTransformData{ { 0,0,0 } }, BlockData{2,2}, 3);
+	EntityId id2 = scene_object.CreateEntity<DestructionBlock>(BaseTransformData{ { 0,0,0 } }, BlockData{2,2}, 3);
 	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
 	CollisionEvent event{ .phase = Phase::Enter, .entityA = id1, .entityB = id2, .impactSpeed = 2.9 };
 	systeme.AddBlock(block);
@@ -493,8 +493,8 @@ TEST(GP_T8, CA_02)
 	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
 	SceneObjects scene_object;
 	DamageSysteme systeme(&scene_object);
-	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
-	EntityId id2 = scene_object.create_Entity<CubeBlock>(base_transform_data{ { 0,0,0 } }, 2);
+	EntityId id1 = scene_object.CreateEntity<DestructionBlock>(BaseTransformData{ { 0,0,0 } }, BlockData{ 2,2 }, 3);
+	EntityId id2 = scene_object.CreateEntity<CubeBlock>(BaseTransformData{ { 0,0,0 } }, 2);
 	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
 	CollisionEvent event{ .phase = Phase::Enter, .entityA = id1, .entityB = id2, .impactSpeed = 3.0 };
 	systeme.AddBlock(block);
@@ -518,8 +518,8 @@ TEST(GP_T8, CA_03)
 	CollisionEventDispatcher dispatcher;
 	dispatcher.Subscribe(&systeme);
 
-	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
-	EntityId id2 = scene_object.create_Entity<CubeBlock>(base_transform_data{ { 0,0,0 } }, 2);
+	EntityId id1 = scene_object.CreateEntity<DestructionBlock>(BaseTransformData{ { 0,0,0 } }, BlockData{ 2,2 }, 3);
+	EntityId id2 = scene_object.CreateEntity<CubeBlock>(BaseTransformData{ { 0,0,0 } }, 2);
 	ContactSnapshot snapshot{ .entityA = id1, .entityB = id2, .point = {0,0,0}, .normal = {1,0,0}, .closingSpeed = 0.02 };
 	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
 	std::vector<ContactSnapshot> snapshots = { snapshot };
@@ -540,10 +540,10 @@ TEST(GP_T8, CA_04)
 	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
 	SceneObjects scene_object;
 	DamageSysteme systeme(&scene_object);
-	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
-	EntityId id2 = scene_object.create_Entity<StandardProjectile>(base_transform_data{ { 0,0,0 } });
-	EntityId id3 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
-	EntityId id4 = scene_object.create_Entity<CubeBlock>(base_transform_data{ { 0,0,0 } }, 2);
+	EntityId id1 = scene_object.CreateEntity<DestructionBlock>(BaseTransformData{ { 0,0,0 } }, BlockData{ 2,2 }, 3);
+	EntityId id2 = scene_object.CreateEntity<StandardProjectile>(BaseTransformData{ { 0,0,0 } });
+	EntityId id3 = scene_object.CreateEntity<DestructionBlock>(BaseTransformData{ { 0,0,0 } }, BlockData{ 2,2 }, 3);
+	EntityId id4 = scene_object.CreateEntity<CubeBlock>(BaseTransformData{ { 0,0,0 } }, 2);
 	DestructionBlock* block1 = static_cast<DestructionBlock*>(scene_object.get(id1));
 	DestructionBlock* block2 = static_cast<DestructionBlock*>(scene_object.get(id3));
 
@@ -574,7 +574,7 @@ TEST(GP_T8, CA_06)
 	SceneObjects scene_object;
 	scene_object.SetPhysicWorld(&world);
 	DamageSysteme systeme(&scene_object);
-	EntityId id1 = scene_object.create_Entity<DestructionBlock>(base_transform_data{ { 0,0,0 } }, block_data{ 2,2 }, 3);
+	EntityId id1 = scene_object.CreateEntity<DestructionBlock>(BaseTransformData{ { 0,0,0 } }, BlockData{ 2,2 }, 3);
 	DestructionBlock* block = static_cast<DestructionBlock*>(scene_object.get(id1));
 	block->GetBody().setInverseMass(0);
 	systeme.AddBlock(id1);

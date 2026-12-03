@@ -42,7 +42,7 @@ void HeavyProjectile::Update(float dt)
         m_body.setVelocity(vel);
     }
 
-    m_body.integrate(_dt);
+    m_body.integrate(dt);
 }
 
 void HeavyProjectile::Draw()
@@ -54,7 +54,7 @@ void HeavyProjectile::Draw()
         DARKPURPLE);
 }
 
-std::string HeavyProjectile::GetType()
+const std::string HeavyProjectile::GetType()
 {
     return "HeavyProjectile";
 }

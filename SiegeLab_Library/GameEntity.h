@@ -47,7 +47,7 @@ public:
 
 	EntityId GetId() { return id; }
 	void SetId(EntityId _id);
-  base_transform_data GetTransform();
+	BaseTransformData GetTransform();
 	Model GetModel();
 	cyclone::RigidBody GetRigidBody();
 };

@@ -10,8 +10,8 @@ private:
 
 public:
 	StandardProjectile();
-	StandardProjectile(Base_transform_data);
-	StandardProjectile(Base_transform_data, Vector3);
+	StandardProjectile(BaseTransformData);
+	StandardProjectile(BaseTransformData, Vector3);
 	void Destroy()override;
 
 	const std::string GetType() override;
