@@ -1,6 +1,6 @@
 #include "CubeBlock.h"
 
-CubeBlock::CubeBlock(base_transform_data _b_data, float _size)
+CubeBlock::CubeBlock(BaseTransformData _b_data, float _size)
 {
 	m_model = LoadModelFromMesh(GenMeshCube(_size, _size, _size));
 	cyclone::Vector3 pos{ _b_data.position.x, _b_data.position.y, _b_data.position.z };
@@ -12,11 +12,15 @@ CubeBlock::CubeBlock(base_transform_data _b_data, float _size)
 	configurePhysics();
 }
 
-void CubeBlock::draw()
+void CubeBlock::Draw()
 {
-	Vector3 pos{ m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z };
-	DrawModelEx(m_model, pos, Vector3{ 0.5f, 1.0f, 0.0f },
-		0, Vector3{ 1.0f, 1.0f, 1.0f }, BLUE);
+    Vector3 pos{
+        m_body.getPosition().x,
+        m_body.getPosition().y, 
+        m_body.getPosition().z };
+    DrawModelEx(
+        m_model, pos, Vector3{ 0.5f, 1.0f, 0.0f }, 
+        0, Vector3{ 1.0f, 1.0f, 1.0f }, BLUE);
 }
 
 void CubeBlock::Destroy()
@@ -24,10 +28,9 @@ void CubeBlock::Destroy()
 	UnloadModel(m_model);
 }
 
-void CubeBlock::configurePhysics()
+void CubeBlock::ConfigurePhysics()
 {
 	m_body.setMass(1.5);
 	m_collision_box.body = &m_body;
 }
-
 

@@ -2,24 +2,23 @@
 
 StandardProjectile::StandardProjectile()
 {
-	configurePhysics();
+	ConfigurePhysics();
 }
 
-StandardProjectile::StandardProjectile(base_transform_data _b_data)
+
+
+StandardProjectile::StandardProjectile(BaseTransformData _b_data)
 {
 	m_model = LoadModelFromMesh(GenMeshSphere(0.28, 10, 10));
 	cyclone::Vector3 pos{ _b_data.position.x, _b_data.position.y, _b_data.position.z };
 	cyclone::Vector3 rota{ _b_data.rotation.x, _b_data.rotation.y, _b_data.rotation.z };
 	m_body.setPosition(pos);
 	m_body.setRotation(rota);
-	m_body.setDamping(1, 1);
 
-	configurePhysics();
+	ConfigurePhysics();
 }
 
-
-
-StandardProjectile::StandardProjectile(base_transform_data _b_data, Vector3 _initial_velocity)
+StandardProjectile::StandardProjectile(BaseTransformData _b_data, Vector3 _initial_velocity)
 {
 	m_model = LoadModelFromMesh(GenMeshSphere(0.28, 10, 10));
 	cyclone::Vector3 pos{ _b_data.position.x, _b_data.position.y, _b_data.position.z };
@@ -29,21 +28,20 @@ StandardProjectile::StandardProjectile(base_transform_data _b_data, Vector3 _ini
 	m_body.setVelocity(_initial_velocity.x, _initial_velocity.y, _initial_velocity.z);
 	m_body.setDamping(1,1);
 
-	configurePhysics();
+	ConfigurePhysics();
 }
 
+const std::string StandardProjectile::GetType()
+{
+	return "StandardProjectile";
+}
 void StandardProjectile::Destroy()
 {
 	UnloadModel(m_model);
 }
 
 
-const std::string StandardProjectile::getType()
-{
-	return "StandardProjectile";
-}
-
-void StandardProjectile::draw()
+void StandardProjectile::Draw()
 {
 	Vector3 pos{ m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z };
 	DrawModelEx(m_model, pos, Vector3{ 0.5f, 1.0f, 0.0f },
@@ -57,9 +55,10 @@ void StandardProjectile::Update(float dt)
 	m_body.addForce(cyclone::Vector3::GRAVITY);
 }
 
-void StandardProjectile::configurePhysics()
+void StandardProjectile::ConfigurePhysics()
 {
 	m_body.setMass(1);
+	m_body.setDamping(0.99,0.99);
 	m_sphere.radius = 0.28;
 	m_sphere.body = &m_body;
 
@@ -68,7 +67,6 @@ void StandardProjectile::configurePhysics()
 cyclone::RigidBody& StandardProjectile::GetBody()
 {
 	return m_body;
-	m_body.setDamping(0.99,0.99);
 }
 
 cyclone::CollisionSphere& StandardProjectile::GetSphere()

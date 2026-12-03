@@ -10,14 +10,14 @@ private:
 
 public:
 	StandardProjectile();
-	StandardProjectile(base_transform_data);
-	StandardProjectile(base_transform_data, Vector3);
+	StandardProjectile(Base_transform_data);
+	StandardProjectile(Base_transform_data, Vector3);
 	void Destroy()override;
 
-	const std::string getType() override;
-	void draw() override;
+	const std::string GetType() override;
+	void Draw() override;
 	void Update(float dt)override;
-	void configurePhysics();
+	void ConfigurePhysics();
 
 	//c'est juste pour le test unitaire
 	cyclone::RigidBody& GetBody();

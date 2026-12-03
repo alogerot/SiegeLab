@@ -1,3 +1,4 @@
+#include "GameStateMachine.h"
 #pragma once
 
 template<typename ContextType>
@@ -30,4 +31,10 @@ void GameStateMachine<ContextType>::Update(ContextType _context, float _dt)
         m_currentState = next;
         m_currentState->Enter(_context);
     }
+}
+
+template<typename ContextType>
+inline IGameState<GameContext>* GameStateMachine<ContextType>::GetState()
+{
+    return m_currentState;
 }

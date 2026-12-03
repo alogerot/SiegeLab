@@ -163,6 +163,7 @@
     <ClInclude Include="DamageSysteme.h" />
     <ClInclude Include="DestructionBlock.h" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="FreeCamera.h" />
     <ClInclude Include="Game.h" />
     <ClInclude Include="GameContext.h" />
     <ClInclude Include="GameController.h" />
@@ -195,6 +196,7 @@
     <ClCompile Include="Canon.cpp" />
     <ClCompile Include="Conditions.cpp" />
     <ClCompile Include="CubeBlock.cpp" />
+    <ClCompile Include="FreeCamera.cpp" />
     <ClCompile Include="DamageSysteme.cpp" />
     <ClCompile Include="DestructionBlock.cpp" />
     <ClCompile Include="Game.cpp" />

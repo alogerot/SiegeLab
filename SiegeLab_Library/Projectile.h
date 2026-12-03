@@ -2,8 +2,6 @@
 #include "GameEntity.h"
 
 
-
-
 class Projectile : public GameEntity
 {
 protected:
@@ -11,10 +9,9 @@ protected:
 	cyclone::CollisionSphere m_sphere{};
 
 public:
+	cyclone::CollisionSphere GetSphere() const;
+	virtual const std::string GetType() { return "Projectile"; }
 
-	virtual const std::string getType() { return "Projectile"; }
 	void RegisterPhysics(PhysicsWorld* world) override;
-	void fire(/*settings*/) {};
-	cyclone::CollisionSphere getSphere();
 };
 

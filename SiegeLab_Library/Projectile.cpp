@@ -5,7 +5,7 @@ void Projectile::RegisterPhysics(PhysicsWorld* world)
 }
 
 
-cyclone::CollisionSphere Projectile::getSphere()
+cyclone::CollisionSphere Projectile::GetSphere()
 {
-    return m_sphere;
+	return m_sphere;
 }

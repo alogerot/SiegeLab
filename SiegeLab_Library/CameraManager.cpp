@@ -1,24 +1,60 @@
 #include "CameraManager.h"
 #include "OrbitCamera.h"
+#include "FreeCamera.h"
 
-void CameraManager::update(float _dt, Camera3D& _camera)
+CameraManager::CameraManager(int _kind, InputManager* _input)
+    : m_input(_input)
 {
-	m_camera_controller->update(input, _dt, _camera);
+    Placement p(
+        { 0.f, 10.f, 10.f }, { 0.f, 0.f, 0.f }, 10.f, 4.f, 25.f, 1.5f,
+        20.f, 10.f, 80.f);
+    if (_kind == 0)
+    {
+        m_camera_controller = new OrbitCamera(p);
+    }
+    else
+    {
+        m_camera_controller = new FreeCamera();
+    }
 }
 
-CameraManager::CameraManager(int _a, InputManager* _input):input(_input)
+void CameraManager::Update(float _dt, Camera3D& _camera)
 {
-	if (_a == 0)
-	{
-		m_camera_controller = new OrbitCamera(placement({0.f, 10.f, 10.f}, {0.f, 0.f, 0.f}, 10.f,4.f,25.f, 3.f, 5.f,10.f,80.f));
-	}
-	else
-	{
-		m_camera_controller = nullptr;
-	}
+    m_camera_controller->Update(m_input, _dt, _camera);
+
 }
 
-const Camera CameraManager::getCamera()
+void CameraManager::Restart()
 {
-	return m_camera_controller->getCamera();
+    delete m_camera_controller;
+    m_camera_controller = new OrbitCamera(Placement(
+        { 0.f, 10.f, 10.f }, { 0.f, 0.f, 0.f }, 10.f, 4.f, 25.f, 1.5f,
+        20.f, 10.f, 80.f));
+}
+
+InputManager* CameraManager::GetInput() const
+{
+    return m_input;
+}
+
+void CameraManager::ChangeCamera(CameraMode _mod)
+{
+    Placement p = m_camera_controller->GetData();
+    delete m_camera_controller;
+    switch (_mod)
+    {
+    case CAMERA_FREE:
+
+        m_camera_controller = new FreeCamera();
+        break;
+    case CAMERA_ORBITAL:
+        p.target = { 0,0,0 };
+        m_camera_controller = new OrbitCamera(p);
+        break;
+    }
+}
+
+Camera CameraManager::GetCamera() const
+{
+    return m_camera_controller->GetCamera();
 }

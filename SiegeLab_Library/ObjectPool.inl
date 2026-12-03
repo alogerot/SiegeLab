@@ -59,7 +59,7 @@ inline void ObjectPool<Type, max_size>::draw()
 	for (int i = 0; i < max_size; i++)
 	{
 		if (m_obj_Pool[i].data != nullptr)
-			m_obj_Pool[i].data->draw();
+			m_obj_Pool[i].data->Draw();
 	}
 }
 

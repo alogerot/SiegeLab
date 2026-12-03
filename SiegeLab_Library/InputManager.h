@@ -13,12 +13,12 @@ public:
 
 	void Update();
 
-	Vector2 mouse_pos;
-	Vector2 mouse_delta;
-	bool keys[(int)E_Keys::Count];
-	std::map<int, bool> keys_down;
-	bool mouse_button_down[7];
-	float mouse_wheel_delta = 0;
+	Vector2 m_mouse_pos;
+	Vector2 m_mouse_delta;
+	bool m_keys[(int)E_Keys::Count];
+	std::map<int, bool> m_keys_down;
+	bool m_mouse_button_down[7];
+	float m_mouse_wheel_delta = 0;
 
 private:
 	void GetKeyDown();

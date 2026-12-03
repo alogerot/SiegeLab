@@ -6,14 +6,10 @@
 #include <iostream>
 #include "Canon.h"
 
-ShotSettings::ShotSettings()
-{
-}
-ShotSettings::ShotSettings(ProjectileKind _kind):projectile_kind(_kind)
-{
-	
-}
 
+ShotSettings::ShotSettings(ProjectileKind _kind) : projectile_kind(_kind)
+{
+}
 
 void Launcher::RayVectorNormalize(Vector3& vector)
 {
@@ -21,129 +17,157 @@ void Launcher::RayVectorNormalize(Vector3& vector)
 	if (magnitude != 0)
 		vector /= magnitude;
 }
-void Launcher::SetAzimuth(float angle)
-{
-	angle = angle * PI / 180;
-	Matrix rotateMatrix = MatrixRotateY(angle);
-	
-	shot_settings.direction *= rotateMatrix;
 
-	RayVectorNormalize(shot_settings.direction);
+void Launcher::Restart()
+{
+	SetYaw(0);
+	SetPitch(54);
+	m_projectile_speed = std::clamp(15.f, m_projectile_speed_min, m_projectile_speed_max);
+}
+
+void Launcher::SetAzimuth(float _angle)
+{
+	float radians = _angle * PI / 180;
+	Matrix rotate_matrix = MatrixRotateY(radians);
+
+	m_shot_settings.direction *= rotate_matrix;
+
+	RayVectorNormalize(m_shot_settings.direction);
 }
 
 
-void Launcher::SetElevation(float angle)
+void Launcher::SetElevation(float _angle)
 {
-	angle = angle * PI / 180;
-	Matrix rotateMatrix = MatrixRotateZ(angle);
-	shot_settings.direction *= rotateMatrix;
+	float radians = _angle * PI / 180;
+	Matrix rotate_matrix = MatrixRotateZ(radians);
+	m_shot_settings.direction *= rotate_matrix;
 
-	RayVectorNormalize(shot_settings.direction);
-	
+	RayVectorNormalize(m_shot_settings.direction);
 }
 
 
-Launcher::Launcher() :input(nullptr), projectile_speed(0)
+Launcher::Launcher() :m_input(nullptr), m_projectile_speed(0)
 {
+
 }
 
-Launcher::Launcher(float _yaw, float _pitch, float _projectile_speed, InputManager* _input, ProjectileKind kind, SceneObjects* s) : shot_settings(kind),
-																							input(_input)
+Launcher::Launcher(float _yaw, float _pitch, float _projectile_speed, InputManager* _input, ProjectileKind kind, SceneObjects* s) : m_shot_settings(kind),
+m_input(_input)
 {
-	
+	m_shoot_sound = LoadSound("Assets/Sounds/ShootSound.mp3");
 	SetYaw(_yaw);
 	SetPitch(_pitch);
 
-	projectile_speed = std::clamp(_projectile_speed, projectile_speed_min, projectile_speed_max);
-	scene = s;
+	m_projectile_speed = std::clamp(_projectile_speed, m_projectile_speed_min, m_projectile_speed_max);
+	m_scene = s;
 	if(s !=nullptr)
 		s->setupCanon(this);
 }
 
 void Launcher::SetYaw(float angle)
 {
-	float tmp = yaw;
-	yaw = std::clamp(angle, yaw_min, yaw_max);
-	SetAzimuth(yaw - tmp);
+	float tmp = m_yaw;
+	m_yaw = std::clamp(angle, m_yaw_min, m_yaw_max);
+	SetAzimuth(m_yaw - tmp);
 }
 
 void Launcher::SetPitch(float angle)
 {
-	float tmp = pitch;
-	pitch = std::clamp(angle, pitch_min, pitch_max);
-	SetElevation(pitch - tmp);
+	float tmp = m_pitch;
+	m_pitch = std::clamp(angle, m_pitch_min, m_pitch_max);
+	SetElevation(m_pitch - tmp);
 }
 void Launcher::ChangeYaw(float angle)
 {
-	float tmp = yaw;
-	yaw = std::clamp(yaw+angle, yaw_min, yaw_max);
-	SetAzimuth(yaw - tmp);
+	float tmp = m_yaw;
+	m_yaw = std::clamp(m_yaw+angle, m_yaw_min, m_yaw_max);
+	SetAzimuth(m_yaw - tmp);
 
 }
 void Launcher::ChangePitch(float angle)
 {
-	float tmp = pitch;
-	pitch = std::clamp(pitch + angle, pitch_min, pitch_max);
-	SetElevation(pitch - tmp);
+	float tmp = m_pitch;
+	m_pitch = std::clamp(m_pitch + angle, m_pitch_min, m_pitch_max);
+	SetElevation(m_pitch - tmp);
 }
 
 float Launcher::GetYaw()
 {
-	return yaw;
+	return m_yaw;
 }
 
 float Launcher::GetPitch()
 {
-	return pitch;
+	return m_pitch;
 }
 float Launcher::GetProjectileSpeed()
 {
-	return projectile_speed;
+	return m_projectile_speed;
 }
 
 
 
 void Launcher::Update(float dt)
 {
-	if (input == nullptr)
+	if (m_input == nullptr)
 		return;
-	if (input->keys_down[KEY_Q])
-		ChangeYaw(rotation_speed * dt);
-	if (input->keys_down[KEY_D])
-		ChangeYaw(-rotation_speed * dt);
-	if (input->keys_down[KEY_S])
-		ChangePitch(-rotation_speed * dt);
-	if (input->keys_down[KEY_Z])
-		ChangePitch(rotation_speed * dt);
-	if (input->keys_down[KEY_A])
-		shot_settings.projectile_speed -= 4 * dt;
-	if (input->keys_down[KEY_E])
-		shot_settings.projectile_speed += 4 * dt;
-	if (input->keys_down[KEY_ONE])
-		shot_settings.projectile_kind = ProjectileKind::Light;
-	if (input->keys_down[KEY_TWO])
-		shot_settings.projectile_kind = ProjectileKind::Heavy;
-	if (input->keys_down[KEY_SPACE])
-		shoot(dt);
+	UpdateTransformShoot(dt);
+	if (m_input->m_keys_down[KEY_ONE])
+		m_shot_settings.projectile_kind = ProjectileKind::Light;
+	if (m_input->m_keys_down[KEY_TWO])
+		m_shot_settings.projectile_kind = ProjectileKind::Heavy;
+	if (m_input->m_keys_down[KEY_SPACE])
+		Shoot(dt);
 	m_shoot_cd -= dt;
 }
 
-void Launcher::shoot(float dt)
+void Launcher::UpdateTransformShoot(float _dt)
+{
+	if (m_input->m_keys_down[KEY_Q])
+		ChangeYaw(m_rotation_speed * _dt);
+	if (m_input->m_keys_down[KEY_D])
+		ChangeYaw(-m_rotation_speed * _dt);
+	if (m_input->m_keys_down[KEY_S])
+		ChangePitch(-m_rotation_speed * _dt);
+	if (m_input->m_keys_down[KEY_Z])
+		ChangePitch(m_rotation_speed * _dt);
+	if (m_input->m_keys_down[KEY_A])
+	{
+		float new_speed = std::clamp(m_shot_settings.projectile_speed -= 4 * _dt,
+			m_projectile_speed_min, m_projectile_speed_max);
+		m_shot_settings.projectile_speed = new_speed;
+
+	}
+	if (m_input->m_keys_down[KEY_E])
+	{
+		float new_speed = std::clamp(m_shot_settings.projectile_speed += 4 * _dt,
+			m_projectile_speed_min, m_projectile_speed_max);
+		m_shot_settings.projectile_speed = new_speed;
+	}
+}
+
+void Launcher::Shoot(float dt)
 {
 	if (m_shoot_cd > 0)
 	{
 		return;
 	}
-	switch (shot_settings.projectile_kind)
+	PlaySound(m_shoot_sound);
+	m_shoot_cd = 2;
+	Vector3 position = m_scene->GetCanon()->GetPosition() + Vector3{0.5, 0.5, 0};
+	Vector3 velocity =
+		m_shot_settings.direction * m_shot_settings.projectile_speed;
+	switch (m_shot_settings.projectile_kind)
 	{
 	case ProjectileKind::Light:
-		std::cout << "shoot\n";
-		scene->create_Entity<StandardProjectile>(scene->getCanon()->getPosition(), shot_settings.direction * shot_settings.projectile_speed);
-		m_shoot_cd = 2;
+	{
+		m_scene->CreateEntity<StandardProjectile>(position, velocity);
 		break;
+	}
 	case ProjectileKind::Heavy:
-		std::cout << "shoot\n";
-		scene->create_Entity<HeavyProjectile>(scene->getCanon()->getPosition(), shot_settings.direction * shot_settings.projectile_speed);
-		m_shoot_cd = 2;
-	} 
+	{
+		m_scene->CreateEntity<HeavyProjectile>(position, velocity);
+		break;
+	}
+	}
 }

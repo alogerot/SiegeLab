@@ -18,7 +18,7 @@ private:
 
 public:
 
-	TrajectoryPredictory(Launcher* _launcher,base_transform_data  _canon_pos);
+	TrajectoryPredictory(Launcher* _launcher,BaseTransformData  _canon_pos);
 	void calculTrajectory(float _dt);
 	void drawTrajectory();
 };
