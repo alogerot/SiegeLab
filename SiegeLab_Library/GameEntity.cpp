@@ -1,4 +1,8 @@
 #include "GameEntity.h"
+void GameEntity::SetId(EntityId _id)
+{
+	id = _id;
+}
 
 base_transform_data GameEntity::getTransform()
 {

@@ -44,6 +44,16 @@ void ObjectPool<Type, max_size>::clear()
 }
 
 template<typename Type, int max_size>
+inline void ObjectPool<Type, max_size>::Update(float dt)
+{
+	for (int i = 0; i < max_size; i++)
+	{
+		if (m_obj_Pool[i].data != nullptr)
+			m_obj_Pool[i].data->Update(dt);
+	}
+}
+
+template<typename Type, int max_size>
 inline void ObjectPool<Type, max_size>::draw()
 {
 	for (int i = 0; i < max_size; i++)
@@ -54,12 +64,12 @@ inline void ObjectPool<Type, max_size>::draw()
 }
 
 template<typename Type, int max_size>
-inline void ObjectPool<Type, max_size>::update(float dt)
+inline void ObjectPool<Type, max_size>::RegisterPhysics(PhysicsWorld* world)
 {
 	for (int i = 0; i < max_size; i++)
 	{
 		if (m_obj_Pool[i].data != nullptr)
-			m_obj_Pool[i].data->update(dt);
+			m_obj_Pool[i].data->registerPhysics(world);
 	}
 }
 
@@ -73,6 +83,5 @@ EntityId ObjectPool<Type, max_size>::create(Args&&... _args)
 	m_free_slots.erase(m_free_slots.begin());
 	int generation = m_obj_Pool[slot].generation;
 	m_obj_Pool[slot] = PoolSlot{ new EntityType(std::forward<Args>(_args)...), generation };
-
 	return EntityId{ slot, generation };
 }

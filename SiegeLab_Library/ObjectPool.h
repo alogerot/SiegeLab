@@ -1,14 +1,19 @@
 #pragma once
 #include <vector>
+//#include "PhysicsWorld.h"
 
 struct EntityId
 {
 	int slot;
 	int generation;
+	bool operator==(EntityId other)
+	{
+		return this->generation == other.generation && this->slot == other.slot;
+	}
 };
 
 
-
+class PhysicsWorld;
 template<typename Type, int max_size>
 class ObjectPool
 {
@@ -33,8 +38,9 @@ public:
 	Type* get(EntityId _id);
 	void destroy(EntityId _id);
 	void clear();
+	void Update(float dt);
 	void draw();
-	void update(float dt); //temporaire
+	void RegisterPhysics(PhysicsWorld* world);
 };
 
 

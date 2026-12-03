@@ -17,7 +17,7 @@ HeavyProjectile::HeavyProjectile(base_transform_data _b_data, Vector3 _initial_v
 	configurePhysics();
 }
 
-void HeavyProjectile::registerPhysics()
+void HeavyProjectile::Update(float dt)
 {
 
 }
