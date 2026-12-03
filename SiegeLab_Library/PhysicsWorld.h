@@ -51,7 +51,7 @@ private:
 	void Integrate(float dt);
 public:
 	~PhysicsWorld();
-	PhysicsWorld(int _iteration = 1000, cyclone::real = 0.01, cyclone::real = 0.01);
+	PhysicsWorld(int _iteration = 1000, cyclone::real = 0.001, cyclone::real = 0.001);
 	void RegisterSphere(EntityId _id,cyclone::RigidBody* _body,
 		cyclone::CollisionSphere* _sphere );
 	void RegisterBox(EntityId _id, cyclone::RigidBody* _body,
