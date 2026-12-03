@@ -23,7 +23,7 @@ void PhysicsWorld::CheckCollision()
 		}
 		for (cyclone::CollisionPlane& plane : planes)
 		{
-			if (data.contactsLeft > 0 && !registrations[i].is_fixed)
+			if (data.contactsLeft > 0)
 				CheckPlaneCollision(registrations[i], plane, detector, data);
 		}
 	}
@@ -35,20 +35,20 @@ void PhysicsWorld::CheckCollisionObjects(PhysicsRegistration& registeryA, Physic
 	if (registeryA.kind == ShapeKind::BOX &&
 		registeryB.kind == ShapeKind::BOX)
 	{
-		result = _detector.boxAndBox(static_cast<cyclone::CollisionBox>(*registeryA.colliderPtr),
-			static_cast<cyclone::CollisionBox>(*registeryB.colliderPtr), &_data);
+		result = _detector.boxAndBox(*static_cast<cyclone::CollisionBox*>(registeryA.colliderPtr),
+			*static_cast<cyclone::CollisionBox*>(registeryB.colliderPtr), &_data);
 	}
 	else if (registeryA.kind == ShapeKind::BOX &&
 		registeryB.kind == ShapeKind::SPHERE)
 	{
-		result = _detector.boxAndSphere(static_cast<cyclone::CollisionBox>(*registeryA.colliderPtr),
-			static_cast<cyclone::CollisionSphere>(*registeryB.colliderPtr), &_data);
+		result = _detector.boxAndSphere(*static_cast<cyclone::CollisionBox*>(registeryA.colliderPtr),
+			*static_cast<cyclone::CollisionSphere*>(registeryB.colliderPtr), &_data);
 	}
 	else if (registeryA.kind == ShapeKind::SPHERE &&
 		registeryB.kind == ShapeKind::SPHERE)
 	{
-		result = _detector.sphereAndSphere(static_cast<cyclone::CollisionSphere>(*registeryA.colliderPtr),
-			static_cast<cyclone::CollisionSphere>(*registeryB.colliderPtr), &_data);
+		result = _detector.sphereAndSphere(*static_cast<cyclone::CollisionSphere*>(registeryA.colliderPtr),
+			*static_cast<cyclone::CollisionSphere*>(registeryB.colliderPtr), &_data);
 	}
 	else {
 		return;
@@ -141,9 +141,8 @@ void PhysicsWorld::Step(float dt)
 	Integrate(dt);
 	CheckCollision();
 	contactResolver.resolveContacts(data.contactArray, data.contactCount, dt);
-	AfterCollision();
 	event_generator->Generate(snapshots);
-	event_dispatcher->Publish(event_generator->events);
+	event_dispatcher->Publish(event_generator->dispatch_events);
 }
 
 
@@ -151,19 +150,13 @@ void PhysicsWorld::Step(float dt)
 
 void PhysicsWorld::AfterCollision()
 {
-	for (PhysicsRegistration& registration : registrations)
-	{
-		registration.body->setPosition(registration.colliderPtr->body->getPosition());
-	}
+	
 }
 
 void PhysicsWorld::Reset()
 {
 	snapshots.clear();
-#ifndef TEST_CONTACT
 	data.reset(kMaxContacts);
-#endif // TEST_CONTACT
-
 	event_generator->Reset();
 }
 

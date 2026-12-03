@@ -319,7 +319,7 @@ TEST(PW_T1, PW03)
 	ground.offset = 0;
 	world.RegisterPlane(ground);
 	world.Step(1.0 / 60.0);
-	EXPECT_EQ(world.event_generator->events.size() >= 1, true);
+	EXPECT_EQ(world.event_generator->dispatch_events.size() >= 1, true);
 
 	CloseWindow();
 }
@@ -337,7 +337,9 @@ TEST(PW_T1, PW04)
 	sphere->GetBody().setDamping(1,1);
 	sphere->GetBody().setCanSleep(false);
 	sphere->registerPhysics(&world);
-	EXPECT_EQ(world.event_generator->events.size(), 0);
+
+	world.Step(1.0/60.0);
+	EXPECT_EQ(world.event_generator->dispatch_events.size(), 0);
 	CloseWindow();
 }
 
@@ -359,7 +361,7 @@ TEST(PW_T1, PW05)
 	ground.offset = 0;
 	world.RegisterPlane(ground);
 	world.Step(1);
-	for (CollisionEvent event : world.event_generator->events)
+	for (CollisionEvent event : world.event_generator->dispatch_events)
 	{
 		if (event.entityA == id)
 		{
@@ -367,7 +369,7 @@ TEST(PW_T1, PW05)
 		}
 	}
 	world.Step(1);
-	EXPECT_EQ(world.event_generator->events.size(), 0);
+	EXPECT_EQ(world.event_generator->dispatch_events[0].phase, Phase::Exit);
 	EXPECT_EQ(world.GetRegistrationCount(), 0);
 
 	CloseWindow();
@@ -452,7 +454,7 @@ TEST(GP_T8, CA_03)
 	for (int i = 0; i < 120;i++)
 	{
 		generator.Generate(snapshots);
-		dispatcher.Publish(generator.events);
+		dispatcher.Publish(generator.dispatch_events);
 	}
 
 	EXPECT_EQ(scene_object.get(id1), block);
@@ -513,9 +515,10 @@ TEST(GP_T8, CA_06)
 	for (int i = 0; i < 600;i++)
 	{
 		world.Step(1.0 / 60.0);
-		EXPECT_EQ(world.event_generator->events.size(), 0);
+		EXPECT_EQ(world.event_generator->dispatch_events.size(), 0);
 	}
+}
+TEST(PW_T2, EV_01)
+{
 
-
-	
 }

@@ -29,6 +29,7 @@ void Game::Run()
 	SceneObjects sceneObjects;
     sceneObjects.SetPhysicWorld(&world);    //zaworldo
     DamageSysteme damageSysteme(&sceneObjects);
+    world.event_dispatcher->Subscribe(&damageSysteme);
     LevelBuilder level;
     //level.buildPillarCube(sceneObjects);
     level.BuildDestructionCage(sceneObjects, damageSysteme);

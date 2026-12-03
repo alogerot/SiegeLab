@@ -3,8 +3,10 @@
 void CollisionEventDispatcher::Publish(std::vector<CollisionEvent> events)
 {
 	for (ICollisionListener* listener : listeners)
-		for(CollisionEvent event : events)
+		for(CollisionEvent& event : events)
+		{
 			listener->OnCollision(event);
+		}
 }
 
 void CollisionEventDispatcher::Subscribe(ICollisionListener* listener)

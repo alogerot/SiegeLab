@@ -12,7 +12,10 @@ void LevelBuilder::buildPillarCube(SceneObjects& _s)
 
 void LevelBuilder::BuildDestructionCage(SceneObjects& _s, DamageSysteme& _d)
 {
-	EntityId id = _s.create_Entity<DestructionBlock>(base_transform_data{ {0.f,10,0.f} }, block_data{ 3,1 }, 3);
+	EntityId id = _s.create_Entity<DestructionBlock>(base_transform_data{ {0.f,10,0.f} }, block_data{ 3,1 }, 0);
+	_d.AddBlock(id);
+
+	id = _s.create_Entity<DestructionBlock>(base_transform_data{ {0.f,5.f,0.f} }, block_data{ 1,1 }, 3);
 	_d.AddBlock(id);
 	id = _s.create_Entity<DestructionBlock>(base_transform_data{ {5.f,0.f,0.f} }, block_data{ 3,1 }, 3);
 	_d.AddBlock(id);

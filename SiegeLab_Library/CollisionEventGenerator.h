@@ -11,11 +11,15 @@ struct CollisionEvent
 	EntityId entityA;
 	EntityId entityB;
 	cyclone::real impactSpeed;
+	bool operator==(ContactSnapshot snapshot);
+	bool operator==(CollisionEvent other);
 };
 class CollisionEventGenerator
 {
+private:
+	std::vector<CollisionEvent> events;
 public:
-	std::vector<CollisionEvent> events{};
+	std::vector<CollisionEvent> dispatch_events;
 	void Generate(std::vector<ContactSnapshot>& snapshots);
 	void Reset();
 };
