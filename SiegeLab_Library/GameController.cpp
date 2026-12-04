@@ -17,10 +17,12 @@ GameController::GameController(SceneObjects* _scene)
     m_predictory = new TrajectoryPredictory(
         m_launcher, _scene->GetCanon()->GetPosition());
     m_level_builder = new LevelBuilder();
+    m_damage_systeme = new DamageSysteme(_scene);
+    _scene->GetPhysicWorld()->event_dispatcher->Subscribe(m_damage_systeme);
 
     m_game_context = GameContext(this,
         m_inputs, m_launcher, m_predictory, m_camera_manager, &m_camera,
-        m_level_builder, _scene);
+        m_level_builder, _scene, m_damage_systeme);
     StartState* start_state = m_state_machine.CreateState<StartState>();
     PlayingState* playing_state = m_state_machine.CreateState<PlayingState>();
     GameOverState* game_over_state = m_state_machine.CreateState<GameOverState>();
@@ -43,7 +45,7 @@ void GameController::ProcessInput()
 void GameController::Restart()
 {
     m_game_context.m_scene_objects->flushRemovals();
-    m_level_builder->buildPillarCube(*m_game_context.m_scene_objects);
+    m_level_builder->buildPillarCube(*m_game_context.m_scene_objects, *m_damage_systeme);
     m_camera_manager->Restart();
     m_launcher->Restart();
 
@@ -57,6 +59,7 @@ void GameController::Destroy()
     delete m_launcher;
     delete m_predictory;
     delete m_level_builder;
+    delete m_damage_systeme;
 }
 
 void GameController::InitRaylibWindow(float _screenWidth, float _screenHeight, int _targetFPS)

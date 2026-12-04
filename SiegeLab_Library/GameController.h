@@ -25,6 +25,7 @@ private:
 	InputManager* m_inputs = nullptr;
 	TrajectoryPredictory* m_predictory = nullptr;
 	LevelBuilder* m_level_builder = nullptr;
+	DamageSysteme* m_damage_systeme = nullptr;
 	GameContext           m_game_context;
 	StateMachine          m_state_machine;
 };

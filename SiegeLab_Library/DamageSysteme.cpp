@@ -32,5 +32,16 @@ void DamageSysteme::OnCollision(CollisionEvent _event)
 				continue;
 			}
 		}
+		if(block->GetId() == _event.entityB)
+		{
+			if (_event.impactSpeed >= block->breakThreshold)
+			{
+
+				scene->requestRemove(_event.entityB);
+				auto it = std::find_if(blocks.begin(), blocks.end(), [_event](DestructionBlock* block) {return _event.entityB == block->GetId();});
+				if (it != blocks.end())blocks.erase(it);
+				continue;
+			}
+		}	
 	}
 }

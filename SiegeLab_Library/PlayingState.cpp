@@ -4,7 +4,7 @@
 void PlayingState::Enter(GameContext _context)
 {
 	std::cout << "Enter PlayingState\n";
-	_context.m_level_builder->buildPillarCube(*_context.m_scene_objects);
+	_context.m_level_builder->buildPillarCube(*_context.m_scene_objects, *_context.m_damage_systeme);
 	_context.m_scene_objects->Start();
 	cyclone::CollisionPlane ground;
 	ground.direction = { 0,1,0 };

@@ -1,4 +1,5 @@
 #include "DestructionBlock.h"
+#include <rlgl.h>
 
 DestructionBlock::DestructionBlock(BaseTransformData _b_data, BlockData _data, cyclone::real _breakThreshold):breakThreshold(_breakThreshold)
 {
@@ -11,7 +12,7 @@ DestructionBlock::DestructionBlock(BaseTransformData _b_data, BlockData _data, c
 	m_body.setDamping(1,1);
 
 	m_collision_box.body = &m_body;
-	configurePhysics();
+	ConfigurePhysics();
 }
 
 void DestructionBlock::Update(float dt)
@@ -21,30 +22,38 @@ void DestructionBlock::Update(float dt)
 
 void DestructionBlock::Draw()
 {
-	Vector3 pos{
-		m_body.getPosition().x,
-		m_body.getPosition().y,
-		m_body.getPosition().z };
-	cyclone::Vector3 rotationAxis = m_body.getRotation();
-	rotationAxis.normalise();
-	Vector3 rotation = {
-		rotationAxis.x,
-		rotationAxis.y,
-		rotationAxis.z
-	};
-	cyclone::real angle = m_body.getRotation().magnitude();
+	const auto p = m_body.getPosition();
+	const auto s = m_collision_box.halfSize;
+	const auto q = m_body.getOrientation();
 
-	DrawModelEx(
-		m_model, pos, rotation,
-		angle, { 1,1,1 }, LIGHTGRAY);
+	const float x = static_cast<float>(q.i);
+	const float y = static_cast<float>(q.j);
+	const float z = static_cast<float>(q.k);
+	const float w = static_cast<float>(q.r);
+	const float sinHalfAngle = sqrt(x * x + y * y + z * z);
+
+	Vector3 axis = { 0.0f, 1.0f, 0.0f };
+	if (sinHalfAngle > 1e-6f)
+		axis = { x / sinHalfAngle, y / sinHalfAngle, z / sinHalfAngle };
+
+	const float angleDegrees =
+		2.0f * atan2(sinHalfAngle, w) * 57.295779513f;
+
+	rlPushMatrix();
+	rlTranslatef(p.x, p.y, p.z);
+	rlRotatef(angleDegrees, axis.x, axis.y, axis.z);
+
+	DrawCube({ 0.f, 0.f, 0.f },
+		2.f * s.x, 2.f * s.y, 2.0f * s.z, LIGHTGRAY);
+
+	rlPopMatrix();
 }
 
-void DestructionBlock::configurePhysics()
+void DestructionBlock::ConfigurePhysics()
 {
 	m_body.setMass(2);
 	m_body.setCanSleep(false);
 
-	m_body.setMass(1.5);
 	m_collision_box.body = &m_body;
 	cyclone::Matrix3 inertiaTensor;
 	inertiaTensor.setBlockInertiaTensor(m_collision_box.halfSize, m_body.getMass());

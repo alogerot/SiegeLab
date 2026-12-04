@@ -10,7 +10,7 @@ private:
 
 public:
 
-	void buildPillarCube(SceneObjects&);
+	void buildPillarCube(SceneObjects&, DamageSysteme& _d);
 	void BuildDestructionCage(SceneObjects&, DamageSysteme& _d);
 
 };

@@ -5,10 +5,12 @@
 #include "StandardProjectile.h"
 #include "SceneObjects.h"
 
-void LevelBuilder::buildPillarCube(SceneObjects& _s)
+void LevelBuilder::buildPillarCube(SceneObjects& _s, DamageSysteme& _d)
 {
 	_s.CreateEntity<PillarBlock>(BaseTransformData{ {0.f,1.5f,0.f} }, BlockData{ 3,1 });
 	_s.CreateEntity<CubeBlock>(BaseTransformData{ {0.f,3.5f,0.f} }, 1);
+	EntityId id = _s.CreateEntity<DestructionBlock>(BaseTransformData{ {4.f,0.f,0.f} }, BlockData{ 3,1 }, 3);
+	_d.AddBlock(id);
 }
 
 void LevelBuilder::BuildDestructionCage(SceneObjects& _s, DamageSysteme& _d)

@@ -47,18 +47,11 @@ void StandardProjectile::Draw()
 		m_body.getPosition().x,
 		m_body.getPosition().y,
 		m_body.getPosition().z };
-	cyclone::Vector3 rotationAxis = m_body.getRotation();
-	rotationAxis.normalise();
-	Vector3 rotation = {
-		rotationAxis.x,
-		rotationAxis.y,
-		rotationAxis.z
-	};
-	cyclone::real angle = m_body.getRotation().magnitude();
+	
 
 	DrawModelEx(
-		m_model, pos, rotation,
-		angle, { 1,1,1 }, RED);
+		m_model, pos, {1,1,1},
+		0, { 1,1,1 }, RED);
 }
 
 void StandardProjectile::Update(float dt)
