@@ -40,8 +40,7 @@ void CubeBlock::Destroy()
 
 void CubeBlock::Update(float dt)
 {
-	m_body.addForce({0,-9.81,0});
-	
+	m_body.addForce({ 0,-9.81,0 });
 }
 
 void CubeBlock::ConfigurePhysics()

@@ -59,6 +59,7 @@ m_input(_input)
 	SetPitch(_pitch);
 
 	m_projectile_speed = std::clamp(_projectile_speed, m_projectile_speed_min, m_projectile_speed_max);
+	m_shot_settings.projectile_speed = m_projectile_speed;
 	m_scene = s;
 	if(s !=nullptr)
 		s->setupCanon(this);

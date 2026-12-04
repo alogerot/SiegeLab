@@ -110,11 +110,11 @@ TEST(GP_T2, GO01)
 TEST(GP_T2, GO02)
 {
   //Game entity est virtuel donc ne marche pas
-	//GameEntity entity;
-	//entity.Draw();
-	//entity.Draw();
+	GameEntity entity;
+	entity.Draw();
+	entity.Draw();
 
-	//EXPECT_EQ(entity.m_test_counter, 2);
+	EXPECT_EQ(entity.m_test_counter, 2);
 }
 
 TEST(GP_T2, GO03)
@@ -347,33 +347,32 @@ TEST(PW_T1, PW01)
 	CloseWindow();
 }
 
-//TEST(PW_T1, PW02)
-//{
-//	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
-//
-//	PhysicsWorld world;
-//	SceneObjects scene_object;
-//	EntityId id = scene_object.create_Entity<StandardProjectile>(base_transform_data{ {0,0,0} });
-//	scene_object.get(id)->RegisterPhysics(&world);
-//	StandardProjectile* sphere1 = static_cast<StandardProjectile*>(scene_object.get(id));
-//	sphere1->GetBody().setAcceleration({ 0,-9.81,0 });
-//	sphere1->GetBody().setCanSleep(false);
-//	StandardProjectile sphere2(base_transform_data{{0,0,0}});
-//	sphere2.GetBody().setAcceleration({ 0,-9.81,0 });
-//	sphere2.GetBody().setCanSleep(false);
-//
-//	for(int i = 0; i < 60; i++)
-//	{
-//		sphere2.GetBody().integrate(1.0 / 60.0);
-//		world.Step(1.0 / 60.0);
-//	}
-//	EXPECT_NEAR(sphere1->GetBody().getPosition().x, sphere2.GetBody().getPosition().x, 1e-4);
-//	EXPECT_NEAR(sphere1->GetBody().getPosition().y, sphere2.GetBody().getPosition().y, 1e-4);
-//	EXPECT_NEAR(sphere1->GetBody().getPosition().z, sphere2.GetBody().getPosition().z, 1e-4);
-//	EXPECT_NEAR(sphere1->GetBody().getVelocity().y, -9.81, 1e-4);
-//	EXPECT_NEAR(sphere2.GetBody().getVelocity().y, -9.81, 1e-2);
-//	CloseWindow();
-//}
+TEST(PW_T1, PW02)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	EntityId id = scene_object.CreateEntity<StandardProjectile>(BaseTransformData{ {0,0,0} });
+	scene_object.get(id)->RegisterPhysics(&world);
+	StandardProjectile* sphere1 = static_cast<StandardProjectile*>(scene_object.get(id));
+	sphere1->GetBody().setAcceleration({ 0,-9.81,0 });
+	sphere1->GetBody().setCanSleep(false);
+	StandardProjectile sphere2(BaseTransformData{{0,0,0}});
+	sphere2.GetBody().setAcceleration({ 0,-9.81,0 });
+	sphere2.GetBody().setCanSleep(false);
+
+	for(int i = 0; i < 60; i++)
+	{
+		sphere2.GetBody().integrate(1.0 / 60.0);
+		world.Step(1.0 / 60.0);
+	}
+	EXPECT_NEAR(sphere1->GetBody().getPosition().x, sphere2.GetBody().getPosition().x, 1e-4);
+	EXPECT_NEAR(sphere1->GetBody().getPosition().y, sphere2.GetBody().getPosition().y, 1e-4);
+	EXPECT_NEAR(sphere1->GetBody().getPosition().z, sphere2.GetBody().getPosition().z, 1e-4);
+	EXPECT_NEAR(sphere1->GetBody().getVelocity().y, sphere2.GetBody().getVelocity().y, 1e-4);
+	CloseWindow();
+}
 
 TEST(PW_T1, PW03)
 {
@@ -592,7 +591,7 @@ TEST(GP_T8, CA_06)
 }
 TEST(PW_T2, EV_01)
 {
-
+	
 }
 
 TEST(GP_T5, PR01)
@@ -600,6 +599,8 @@ TEST(GP_T5, PR01)
 
 	InputManager input;
 	SceneObjects scene;
+	PhysicsWorld world;
+	scene.SetPhysicWorld(&world);
 	Launcher launcher(20, 30, 8, &input, ProjectileKind::Light, &scene);
 	input.m_keys_down[KEY_SPACE] = true;
 	launcher.Update(1 / 60);
@@ -612,11 +613,13 @@ TEST(GP_T5, PR02)
 
 	InputManager input;
 	SceneObjects scene;
+	PhysicsWorld world;
+	scene.SetPhysicWorld(&world);
 	Launcher launcher(0, 30, 20, &input, ProjectileKind::Light, &scene);
 	input.m_keys_down[KEY_SPACE] = true;
-	launcher.Update(1 / 60);
+	launcher.Update(1.0 / 60.0);
 	cyclone::Vector3 shootTest = scene.get({ 0,0 })->GetRigidBody().getVelocity();
-
+	world.Step(1.0 / 60.0);
 	EXPECT_NEAR(shootTest.x, 17.3205, 1e-3);
 	EXPECT_NEAR(shootTest.y, 10, 1e-3);
 	EXPECT_NEAR(shootTest.z, 0, 1e-3);
