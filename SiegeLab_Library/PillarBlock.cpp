@@ -1,5 +1,5 @@
 #include "PillarBlock.h"
-
+#include <rlgl.h>
 
 PillarBlock::PillarBlock(BaseTransformData _b_data,BlockData _data)
 {
@@ -22,14 +22,41 @@ void PillarBlock::Update(float dt)
 
 void PillarBlock::Draw()
 {
-	Vector3 pos{ m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z };
-	DrawModelEx(m_model, pos, Vector3{0.5f, 1.0f, 0.0f},
-		0, Vector3{1.0f, 1.0f, 1.0f}, RED);
+	const auto p = m_body.getPosition();
+	const auto s = m_collision_box.halfSize;
+	const auto q = m_body.getOrientation();
+
+	const float x = static_cast<float>(q.i);
+	const float y = static_cast<float>(q.j);
+	const float z = static_cast<float>(q.k);
+	const float w = static_cast<float>(q.r);
+	const float sinHalfAngle = sqrt(x * x + y * y + z * z);
+
+	Vector3 axis = { 0.0f, 1.0f, 0.0f };
+	if (sinHalfAngle > 1e-6f)
+		axis = { x / sinHalfAngle, y / sinHalfAngle, z / sinHalfAngle };
+
+	const float angleDegrees =
+		2.0f * atan2(sinHalfAngle, w) * 57.295779513f;
+
+	rlPushMatrix();
+	rlTranslatef(p.x, p.y, p.z);
+	rlRotatef(angleDegrees, axis.x, axis.y, axis.z);
+
+	DrawCube({ 0.f, 0.f, 0.f },
+		2.f * s.x, 2.f * s.y, 2.0f * s.z, BLUE);
+
+	rlPopMatrix();
 }
 
 void PillarBlock::ConfigurePhysics()
 {
 	m_body.setMass(3);
 	m_body.setCanSleep(false);
+	m_collision_box.body = &m_body;
+
+	cyclone::Matrix3 inertiaTensor;
+	inertiaTensor.setBlockInertiaTensor(m_collision_box.halfSize, m_body.getMass());
+	m_body.setInertiaTensor(inertiaTensor);
 }
 

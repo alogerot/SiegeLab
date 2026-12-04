@@ -25,6 +25,7 @@ void DamageSysteme::OnCollision(CollisionEvent _event)
 		{
 			if (_event.impactSpeed >= block->breakThreshold)
 			{
+
 				scene->requestRemove(_event.entityA);
 				auto it = std::find_if(blocks.begin(), blocks.end(), [_event](DestructionBlock* block) {return _event.entityA == block->GetId();});
 				if (it != blocks.end())blocks.erase(it);

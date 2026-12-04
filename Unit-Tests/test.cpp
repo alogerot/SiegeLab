@@ -588,10 +588,49 @@ TEST(GP_T8, CA_06)
 		world.Step(1.0 / 60.0);
 		EXPECT_EQ(world.event_generator->dispatch_events.size(), 0);
 	}
+	CloseWindow();
 }
 TEST(PW_T2, EV_01)
 {
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	scene_object.SetPhysicWorld(&world);
+	EntityId id1 = scene_object.CreateEntity<CubeBlock>(BaseTransformData{ { -1,0,0 } },2);
+	EntityId id2 = scene_object.CreateEntity<CubeBlock>(BaseTransformData{ { 1,0,0 } },2);
+	CubeBlock* block1 = static_cast<CubeBlock*>(scene_object.get(id1));
+	CubeBlock* block2 = static_cast<CubeBlock*>(scene_object.get(id2));
+	block1->GetBody().setVelocity({ 2,0,0 });
+	block2->GetBody().setVelocity({ -2,0,0 });
+
+	scene_object.Start();
+	world.Step(1.0 / 60.0);
+
+	EXPECT_EQ(world.event_generator->dispatch_events.size(), 1);
+	EXPECT_NEAR(world.event_generator->dispatch_events[0].impactSpeed, 4, 1e-4);
+	CloseWindow();
+
+}
+
+TEST(PW_T2, EV_02)
+{
+	InitWindow(400, 300, "raylib [core] example - 3d camera mode");
+	PhysicsWorld world;
+	SceneObjects scene_object;
+	scene_object.SetPhysicWorld(&world);
 	
+	for(int i = 0; i < 10;i++)
+	{
+		world.Step(1.0 / 60.0);
+		EXPECT_EQ(world.event_generator->dispatch_events.size(), 0);
+	}
+
+	CloseWindow();
+}
+
+TEST(PW_T2, EV_03)
+{
+
 }
 
 TEST(GP_T5, PR01)

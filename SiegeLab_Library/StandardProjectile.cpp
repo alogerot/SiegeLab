@@ -43,15 +43,27 @@ void StandardProjectile::Destroy()
 
 void StandardProjectile::Draw()
 {
-	Vector3 pos{ m_body.getPosition().x, m_body.getPosition().y, m_body.getPosition().z };
-	DrawModelEx(m_model, pos, Vector3{ 0.5f, 1.0f, 0.0f },
-		0, Vector3{ 1.0f, 1.0f, 1.0f }, RED);
+	Vector3 pos{
+		m_body.getPosition().x,
+		m_body.getPosition().y,
+		m_body.getPosition().z };
+	cyclone::Vector3 rotationAxis = m_body.getRotation();
+	rotationAxis.normalise();
+	Vector3 rotation = {
+		rotationAxis.x,
+		rotationAxis.y,
+		rotationAxis.z
+	};
+	cyclone::real angle = m_body.getRotation().magnitude();
+
+	DrawModelEx(
+		m_model, pos, rotation,
+		angle, { 1,1,1 }, RED);
 }
 
 void StandardProjectile::Update(float dt)
 {
-	//m_body.addForce({ 0,-9.81,0 });
-  m_body.setAwake();
+	m_body.setAwake();
 	m_body.addForce(cyclone::Vector3::GRAVITY);
 }
 
@@ -61,6 +73,12 @@ void StandardProjectile::ConfigurePhysics()
 	m_body.setDamping(0.99,0.99);
 	m_sphere.radius = 0.28;
 	m_sphere.body = &m_body;
+
+	const double inertia = 0.4 * m_body.getMass() * m_sphere.radius * m_sphere.radius;
+
+	cyclone::Matrix3 inertiaTensor;
+	inertiaTensor.setDiagonal(inertia, inertia, inertia);
+	m_body.setInertiaTensor(inertiaTensor);
 
 }
 

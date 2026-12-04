@@ -66,7 +66,7 @@ void CollisionEventGenerator::Reset()
 
 bool CollisionEvent::operator==(ContactSnapshot snapshot)
 {
-    return this->entityA == snapshot.entityA && this->entityB == snapshot.entityB && this->impactSpeed == snapshot.closingSpeed;
+    return ((this->entityA == snapshot.entityA && this->entityB == snapshot.entityB) || (this->entityA == snapshot.entityB && this->entityB == snapshot.entityA)) && this->impactSpeed == snapshot.closingSpeed;
 }
 bool CollisionEvent::operator==(CollisionEvent other)
 {
