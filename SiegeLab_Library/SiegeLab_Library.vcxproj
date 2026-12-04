@@ -153,25 +153,100 @@
     </Manifest>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="Block.h" />
+    <ClInclude Include="CameraManager.h" />
+    <ClInclude Include="CollisionEventDispatcher.h" />
+    <ClInclude Include="CollisionEventGenerator.h" />
+    <ClInclude Include="Canon.h" />
+    <ClInclude Include="Conditions.h" />
+    <ClInclude Include="CubeBlock.h" />
+    <ClInclude Include="DamageSysteme.h" />
+    <ClInclude Include="DestructionBlock.h" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="FreeCamera.h" />
     <ClInclude Include="Game.h" />
+    <ClInclude Include="GameContext.h" />
+    <ClInclude Include="GameController.h" />
+    <ClInclude Include="GameOverState.h" />
+    <ClInclude Include="GameStateMachine.h" />
+    <ClInclude Include="ICameraController.h" />
+    <ClInclude Include="GameEntity.h" />
+    <ClInclude Include="HeavyProjectile.h" />
+    <ClInclude Include="IGameState.h" />
+    <ClInclude Include="LevelBuilder.h" />
+    <ClInclude Include="ObjectPool.h" />
+    <ClInclude Include="OrbitCamera.h" />
+    <ClInclude Include="InputManager.h" />
+    <ClInclude Include="Launcher.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="PhysicsWorld.h" />
+    <ClInclude Include="PillarBlock.h" />
+    <ClInclude Include="PlayingState.h" />
+    <ClInclude Include="Projectile.h" />
+    <ClInclude Include="SceneObjects.h" />
+    <ClInclude Include="StandardProjectile.h" />
+    <ClInclude Include="StartState.h" />
+    <ClInclude Include="TrajectoryPredictory.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="Block.cpp" />
+    <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="CollisionEventDispatcher.cpp" />
+    <ClCompile Include="CollisionEventGenerator.cpp" />
+    <ClCompile Include="Canon.cpp" />
+    <ClCompile Include="Conditions.cpp" />
+    <ClCompile Include="CubeBlock.cpp" />
+    <ClCompile Include="FreeCamera.cpp" />
+    <ClCompile Include="DamageSysteme.cpp" />
+    <ClCompile Include="DestructionBlock.cpp" />
     <ClCompile Include="Game.cpp" />
+    <ClCompile Include="GameContext.cpp" />
+    <ClCompile Include="GameController.cpp" />
+    <ClCompile Include="GameOverState.cpp" />
+    <ClCompile Include="GameStateMachine.cpp" />
+    <ClCompile Include="ICameraController.cpp" />
+    <ClCompile Include="GameEntity.cpp" />
+    <ClCompile Include="HeavyProjectile.cpp" />
+    <ClCompile Include="IGameState.cpp" />
+    <ClCompile Include="LevelBuilder.cpp" />
+    <ClCompile Include="ObjectPool.cpp" />
+    <ClCompile Include="OrbitCamera.cpp" />
+    <ClCompile Include="InputManager.cpp" />
+    <ClCompile Include="Launcher.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="PhysicsWorld.cpp" />
+    <ClCompile Include="PillarBlock.cpp" />
+    <ClCompile Include="PlayingState.cpp" />
+    <ClCompile Include="Projectile.cpp" />
+    <ClCompile Include="SceneObjects.cpp" />
+    <ClCompile Include="StandardProjectile.cpp" />
+    <ClCompile Include="StartState.cpp" />
+    <ClCompile Include="TrajectoryPredictory.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Cyclone\Cyclone.vcxproj">
       <Project>{6023792b-c9c2-4fae-a3f2-6e68eb6d5b94}</Project>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <None Include="GameStateMachine.inl" />
+    <None Include="IGameState.inl" />
+    <None Include="ObjectPool.inl" />
+    <None Include="packages.config" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
+    <Import Project="..\packages\raylib.6.2.0\build\native\raylib.targets" Condition="Exists('..\packages\raylib.6.2.0\build\native\raylib.targets')" />
   </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Ce projet fait référence à des packages NuGet qui sont manquants sur cet ordinateur. Utilisez l'option de restauration des packages NuGet pour les télécharger. Pour plus d'informations, consultez http://go.microsoft.com/fwlink/?LinkID=322105. Le fichier manquant est : {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\raylib.6.2.0\build\native\raylib.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\raylib.6.2.0\build\native\raylib.targets'))" />
+  </Target>
 </Project>
