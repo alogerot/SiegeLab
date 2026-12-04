@@ -27,7 +27,7 @@ TEST(GP_T1, P01)
 	EXPECT_EQ(*pool.get({0,0}), 10);
 	EXPECT_EQ(*pool.get({1,0}), 20);
 	EXPECT_EQ(*pool.get({2,0}), 30);
-	//EXPECT_EQ(*pool.get(3), 40);
+	EXPECT_EQ(pool.get({3,0}), nullptr);
 }
 
 TEST(GP_T1, P02)
@@ -109,7 +109,6 @@ TEST(GP_T2, GO01)
 
 TEST(GP_T2, GO02)
 {
-  //Game entity est virtuel donc ne marche pas
 	GameEntity entity;
 	entity.Draw();
 	entity.Draw();
@@ -128,17 +127,37 @@ TEST(GP_T2, GO03)
 
 TEST(GP_T2, GO04)
 {
-	//PillarBlock* pillarBlock = new PillarBlock();
-	//CubeBlock* cubeBlock = new CubeBlock();
-	//a faire
+	PillarBlock* pillarBlock = new PillarBlock(BaseTransformData{}, {0.7,1});
+	CubeBlock* cubeBlock = new CubeBlock();
+
+	EXPECT_EQ(pillarBlock->GetBody().getMass(), 3);
+	EXPECT_EQ(cubeBlock->GetBody().getMass(), 1.5);
+	cyclone::Vector3 halfSize = cubeBlock->GetColliBox().halfSize;
+
+	EXPECT_EQ(halfSize.x, 0.5);
+	EXPECT_EQ(halfSize.y, 0.5);
+	EXPECT_EQ(halfSize.z, 0.5);
 }
 
 TEST(GP_T2, GO05)
 {
-	//a faire avec physics world
+	SceneObjects scene;
+	PhysicsWorld world;
+	scene.SetPhysicWorld(&world);
+	EntityId Pillar = scene.CreateEntity<PillarBlock>(BaseTransformData{ {0.f,1.5f,0.f} }, BlockData{ 3,1 });
+	scene.Start();
+	EntityId Pillar2 = scene.CreateEntity<PillarBlock>(BaseTransformData{ {0.f,1.5f,0.f} }, BlockData{ 3,1 });
+	EntityId Pillar3 = scene.CreateEntity<PillarBlock>(BaseTransformData{ {0.f,1.5f,0.f} }, BlockData{ 3,1 });
+	EntityId Pillar4 = scene.CreateEntity<PillarBlock>(BaseTransformData{ {0.f,1.5f,0.f} }, BlockData{ 3,1 });
+	//
 }
 
-
+TEST(GP_T2, GO06)
+{
+	SceneObjects scene;
+	scene.CreateEntity<StandardProjectile>();
+	//scene.CreateEntity<int>(); // ne fonctionne pas comme demandé
+}
 
 
 
@@ -255,10 +274,12 @@ TEST(GP_T3, C05)
 	EXPECT_NEAR(cam.position.y, 0, 1e-3);
 	EXPECT_NEAR(cam.position.z, 8.6603, 1e-3);
 }
+
 TEST(GP_T3, C06)
 {
 
 }
+
 TEST(GP_M2, L01)
 {
 	Launcher launcher;
@@ -331,6 +352,9 @@ TEST(GP_M2, L05)
 
 
 }
+
+
+
 
 TEST(PW_T1, PW01)
 {
@@ -603,7 +627,8 @@ TEST(GP_T5, PR01)
 	scene.SetPhysicWorld(&world);
 	Launcher launcher(20, 30, 8, &input, ProjectileKind::Light, &scene);
 	input.m_keys_down[KEY_SPACE] = true;
-	launcher.Update(1 / 60);
+	for(int i=0;i<10;i++)
+		launcher.Update(1 / 60);
 	EXPECT_EQ(scene.get({ 0,0 })->GetType(), "StandardProjectile");
 	EXPECT_EQ(scene.get({ 1,0 }), nullptr);
 }
